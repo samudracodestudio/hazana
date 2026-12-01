@@ -633,6 +633,7 @@
     const IS_STATIC_MODE =
       Boolean(window.HAZANA_STATIC) ||
       location.hostname.endsWith("github.io") ||
+      location.hostname === "hazana.forumzakat.org" ||
       location.protocol === "file:";
     const staticCache = {};
 
