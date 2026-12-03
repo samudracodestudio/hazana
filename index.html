@@ -119,6 +119,23 @@
       font-family: 'DM Sans', sans-serif;
       z-index: 1;
     }
+    .hz-choro-map {
+      background: #f4f7f6 !important;
+    }
+    .hz-choro-tooltip {
+      background: #0f172a !important;
+      color: #f8fafc !important;
+      border: none !important;
+      border-radius: 12px !important;
+      padding: 8px 11px !important;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25) !important;
+      font-family: 'DM Sans', sans-serif !important;
+      font-size: 11px !important;
+      line-height: 1.45 !important;
+    }
+    .hz-choro-tooltip::before {
+      display: none !important;
+    }
     .drawer-backdrop {
       transition: opacity 0.2s ease;
     }
@@ -619,16 +636,22 @@
             </div>
             <div class="hz-pill-track shrink-0 flex-wrap">
               <button type="button" data-muz-scope="all" class="muz-scope-btn active h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
-                Semua OPZ (Domisili Pusat)
+                Semua OPZ (Termasuk Nasional)
               </button>
               <button type="button" data-muz-scope="regional" class="muz-scope-btn h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
-                OPZ Daerah (Prov &amp; Kab/Kota)
+                Khusus OPZ Daerah
               </button>
             </div>
           </div>
           <div id="muz-scope-note" class="rounded-2xl bg-[#f4f7f6] px-4 py-2.5 text-[11px] text-slate-600">
-            Catatan: Pada mode <strong>Semua OPZ</strong>, muzaki OPZ berskala Nasional tercatat di provinsi kantor pusatnya (terutama DKI Jakarta dan Jawa Barat). Beralihlah ke <strong>OPZ Daerah</strong> untuk melihat sebaran muzaki berbasis lembaga daerah.
+            Catatan: Karena LPZN mencatat laporan per lembaga, pada mode <strong>Semua OPZ (Termasuk Nasional)</strong>, seluruh muzaki LAZ/BAZNAS Nasional menumpuk di provinsi kantor pusatnya (terutama DKI Jakarta &amp; Jawa Barat). Klik <strong>Khusus OPZ Daerah</strong> untuk melihat basis muzaki murni dari BAZNAS/LAZ Provinsi &amp; Kab/Kota di tiap daerah.
           </div>
+        </div>
+
+        <div class="relative rounded-2xl overflow-hidden bg-[#f4f7f6] border border-slate-200/60">
+          <div id="map-choropleth-muzaki" class="hz-choro-map w-full h-[300px] sm:h-[350px]"></div>
+          <button type="button" data-reset-choro="muzaki" class="absolute top-3 right-3 z-[400] px-3 py-1 rounded-full bg-white/95 hover:bg-white text-[11px] font-semibold text-slate-700 shadow-xs cursor-pointer transition">Reset Peta</button>
+          <div id="legend-choropleth-muzaki" class="absolute bottom-3 left-3 z-[400] rounded-xl bg-white/95 px-3 py-2 text-[10px] text-slate-700 shadow-xs pointer-events-none"></div>
         </div>
 
         <div class="h-[420px]">
@@ -778,16 +801,22 @@
             </div>
             <div class="hz-pill-track shrink-0 flex-wrap">
               <button type="button" data-mus-scope="all" class="mus-scope-btn active h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
-                Semua OPZ (Domisili Pusat)
+                Semua OPZ (Termasuk Nasional)
               </button>
               <button type="button" data-mus-scope="regional" class="mus-scope-btn h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
-                OPZ Daerah (Prov &amp; Kab/Kota)
+                Khusus OPZ Daerah
               </button>
             </div>
           </div>
           <div class="rounded-2xl bg-[#f4f7f6] px-4 py-2.5 text-[11px] text-slate-600">
-            Catatan: Nilai penyaluran per OPZ 2025 menggunakan total penyaluran ZIS-DSKL (Sheet 3.03 <strong>Rp 11,45 T</strong>), sedangkan sheet 3.01 (<strong>Rp 4,81 T</strong>) merupakan penyaluran khusus dana Zakat. Pada mode <strong>Semua OPZ</strong>, penerima manfaat program nasional tercatat pada provinsi kantor pusat LAZ/BAZNAS.
+            Catatan: Nilai penyaluran per OPZ 2025 menggunakan total penyaluran ZIS-DSKL (Sheet 3.03 <strong>Rp 11,45 T</strong>), sedangkan Sheet 3.01 (<strong>Rp 4,81 T</strong>) khusus dana Zakat. Pada mode <strong>Semua OPZ (Termasuk Nasional)</strong>, penerima manfaat lembaga nasional tercatat di provinsi kantor pusatnya; pilih <strong>Khusus OPZ Daerah</strong> untuk melihat sebaran penerima manfaat lembaga daerah.
           </div>
+        </div>
+
+        <div class="relative rounded-2xl overflow-hidden bg-[#f4f7f6] border border-slate-200/60">
+          <div id="map-choropleth-mustahik" class="hz-choro-map w-full h-[300px] sm:h-[350px]"></div>
+          <button type="button" data-reset-choro="mustahik" class="absolute top-3 right-3 z-[400] px-3 py-1 rounded-full bg-white/95 hover:bg-white text-[11px] font-semibold text-slate-700 shadow-xs cursor-pointer transition">Reset Peta</button>
+          <div id="legend-choropleth-mustahik" class="absolute bottom-3 left-3 z-[400] rounded-xl bg-white/95 px-3 py-2 text-[10px] text-slate-700 shadow-xs pointer-events-none"></div>
         </div>
 
         <div class="h-[420px]">
@@ -985,38 +1014,45 @@
           </details>
         </div>
 
-        <!-- Grid 2 Kolom: SDM Amil & Sebaran OPZ per Provinsi -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="hz-card p-6 space-y-4">
+        <!-- Sebaran OPZ per Provinsi: Peta Choropleth + Grafik + Tabel 34 Provinsi -->
+        <div class="hz-card p-6 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div>
-              <h2 class="text-base font-bold tracking-tight text-slate-900">Profil SDM Amil &amp; Sertifikasi (BAZNAS vs LAZ)</h2>
-              <p class="text-[13px] text-slate-500 leading-relaxed">Komposisi total amil, status kepegawaian tetap, serta amil tersertifikasi (LPZN 2025 Sheet 4.03)</p>
+              <h2 class="text-base font-bold tracking-tight text-slate-900">Sebaran Lembaga &amp; SDM Amil per Provinsi</h2>
+              <p class="text-[13px] text-slate-500 leading-relaxed">Komposisi BAZNAS, LAZ berizin SIMZAT, LAZ non-SIMZAT, serta kapasitas amil menurut provinsi kantor pusat</p>
             </div>
-            <div class="h-64">
-              <canvas id="chart-lembaga-hr"></canvas>
+            <div class="hz-pill-track shrink-0 flex-wrap">
+              <button type="button" data-lem-metric="total_opz" class="lem-map-btn active h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
+                Total OPZ
+              </button>
+              <button type="button" data-lem-metric="laz_simzat_count" class="lem-map-btn h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+                LAZ SIMZAT
+              </button>
+              <button type="button" data-lem-metric="baznas_count" class="lem-map-btn h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+                BAZNAS
+              </button>
+              <button type="button" data-lem-metric="total_amil" class="lem-map-btn h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+                SDM Amil
+              </button>
             </div>
-            <div id="lembaga-hr-stats" class="grid grid-cols-2 gap-2.5 text-xs"></div>
           </div>
 
-          <div class="hz-card p-6 space-y-4">
-            <div>
-              <h2 class="text-base font-bold tracking-tight text-slate-900">Sebaran Jumlah OPZ per Provinsi (Top 15)</h2>
-              <p class="text-[13px] text-slate-500 leading-relaxed">Komposisi BAZNAS, LAZ berizin SIMZAT, dan LAZ non-SIMZAT per provinsi kantor pusat</p>
-            </div>
-            <div class="h-64">
-              <canvas id="chart-lembaga-prov"></canvas>
-            </div>
+          <div class="relative rounded-2xl overflow-hidden bg-[#f4f7f6] border border-slate-200/60">
+            <div id="map-choropleth-lembaga" class="hz-choro-map w-full h-[300px] sm:h-[350px]"></div>
+            <button type="button" data-reset-choro="lembaga" class="absolute top-3 right-3 z-[400] px-3 py-1 rounded-full bg-white/95 hover:bg-white text-[11px] font-semibold text-slate-700 shadow-xs cursor-pointer transition">Reset Peta</button>
+            <div id="legend-choropleth-lembaga" class="absolute bottom-3 left-3 z-[400] rounded-xl bg-white/95 px-3 py-2 text-[10px] text-slate-700 shadow-xs pointer-events-none"></div>
           </div>
-        </div>
 
-        <!-- Disclosure Sebaran Lengkap OPZ per Provinsi -->
-        <div class="hz-card p-6">
-          <details class="hz-disclosure">
-            <summary class="flex items-center justify-between text-xs font-semibold text-slate-700 hover:text-emerald-800 cursor-pointer select-none">
+          <div class="h-[380px]">
+            <canvas id="chart-lembaga-prov"></canvas>
+          </div>
+
+          <details class="hz-disclosure border-t border-slate-100 pt-3">
+            <summary class="flex items-center justify-between text-xs font-semibold text-slate-700 hover:text-emerald-800 cursor-pointer select-none py-1">
               <span>Lihat sebaran lengkap lembaga, cabang &amp; SDM amil per provinsi (34 provinsi)</span>
               <svg class="hz-chevron w-4 h-4 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
-            <div class="overflow-x-auto pt-4">
+            <div class="overflow-x-auto pt-3">
               <table class="w-full text-xs text-left">
                 <thead class="text-slate-500 uppercase text-[11px] font-semibold border-b border-slate-100">
                   <tr>
@@ -1034,6 +1070,18 @@
               </table>
             </div>
           </details>
+        </div>
+
+        <!-- Profil SDM Amil & Sertifikasi -->
+        <div class="hz-card p-6 space-y-4">
+          <div>
+            <h2 class="text-base font-bold tracking-tight text-slate-900">Profil SDM Amil &amp; Sertifikasi (BAZNAS vs LAZ)</h2>
+            <p class="text-[13px] text-slate-500 leading-relaxed">Komposisi total amil, status kepegawaian tetap, serta amil tersertifikasi (LPZN 2025 Sheet 4.03)</p>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-lembaga-hr"></canvas>
+          </div>
+          <div id="lembaga-hr-stats" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
         </div>
       </div>
 
@@ -1694,6 +1742,9 @@
       docPages: 1,
       mapInstance: null,
       mapLayers: { hq: null, branch: null },
+      indonesiaGeoJson: null,
+      choroMaps: {},
+      lembagaMapMetric: "total_opz",
       charts: {},
     };
 
@@ -1746,6 +1797,7 @@
       if (path === "/api/zakat-awards") return loadStaticJson("zakat_awards.json");
       if (path === "/api/ramadan") return loadStaticJson("ramadan.json");
       if (path === "/api/kurban") return loadStaticJson("kurban.json");
+      if (path === "/api/geojson/indonesia") return loadStaticJson("indonesia_38.geojson");
       if (path === "/api/zakat-gold") return loadStaticJson("zakat_gold.json");
       if (path === "/api/trends") {
         const d = await loadStaticJson("trends.json");
@@ -4088,6 +4140,118 @@
       }`;
     }
 
+    function _normGeoProv(name) {
+      let s = String(name || "").toLowerCase().trim();
+      if (s === "daerah istimewa yogyakarta") return "di yogyakarta";
+      if (s.startsWith("kep. ")) return "kepulauan " + s.slice(5);
+      return s;
+    }
+
+    async function ensureIndonesiaGeoJson() {
+      if (!state.indonesiaGeoJson) {
+        state.indonesiaGeoJson = await apiGet("/api/geojson/indonesia");
+      }
+      return state.indonesiaGeoJson;
+    }
+
+    async function renderProvinceChoropleth({ key, containerId, legendId, rows, valueKey, palette, unitLabel, tooltipBuilder }) {
+      const container = document.getElementById(containerId);
+      if (!container || !window.L) return;
+      const gj = await ensureIndonesiaGeoJson();
+      if (!gj || !gj.features) return;
+
+      const byProv = new Map();
+      let maxVal = 0;
+      (rows || []).forEach((r) => {
+        const k = _normGeoProv(r.provinsi);
+        byProv.set(k, r);
+        const v = Number(r[valueKey] || 0);
+        if (v > maxVal) maxVal = v;
+      });
+      if (maxVal <= 0) maxVal = 1;
+
+      const pickColor = (val) => {
+        const v = Number(val || 0);
+        if (!v || v <= 0) return "#e2e8f0";
+        const ratio = Math.sqrt(v / maxVal);
+        if (ratio >= 0.72) return palette[4];
+        if (ratio >= 0.48) return palette[3];
+        if (ratio >= 0.28) return palette[2];
+        if (ratio >= 0.12) return palette[1];
+        return palette[0];
+      };
+
+      if (!state.choroMaps[key]) {
+        const map = L.map(containerId, {
+          zoomControl: false,
+          scrollWheelZoom: false,
+          attributionControl: false,
+          zoomSnap: 0.25,
+        });
+        state.choroMaps[key] = { map, layer: null, bounds: null };
+      }
+      const entry = state.choroMaps[key];
+      if (entry.layer) {
+        entry.map.removeLayer(entry.layer);
+      }
+
+      const geoLayer = L.geoJSON(gj, {
+        style: (feature) => {
+          const rec = byProv.get(_normGeoProv(feature?.properties?.PROVINSI));
+          const val = rec ? rec[valueKey] : 0;
+          return {
+            fillColor: pickColor(val),
+            weight: 1,
+            opacity: 1,
+            color: "#ffffff",
+            fillOpacity: 0.94,
+          };
+        },
+        onEachFeature: (feature, layer) => {
+          const provTitle = feature?.properties?.PROVINSI || "-";
+          const rec = byProv.get(_normGeoProv(provTitle));
+          layer.bindTooltip(tooltipBuilder(provTitle, rec), {
+            sticky: true,
+            direction: "auto",
+            className: "hz-choro-tooltip",
+          });
+          layer.on({
+            mouseover: (e) => {
+              e.target.setStyle({ weight: 2, color: "#0f172a", fillOpacity: 1 });
+              if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge) {
+                e.target.bringToFront();
+              }
+            },
+            mouseout: (e) => {
+              geoLayer.resetStyle(e.target);
+            },
+          });
+        },
+      }).addTo(entry.map);
+
+      entry.layer = geoLayer;
+      entry.bounds = geoLayer.getBounds();
+
+      const legendEl = document.getElementById(legendId);
+      if (legendEl) {
+        legendEl.innerHTML = `
+          <div class="font-bold text-slate-800 mb-1">${esc(unitLabel)}</div>
+          <div class="flex items-center gap-1.5">
+            <span class="inline-block w-3 h-2.5 rounded-xs bg-[#e2e8f0]" title="Tidak ada data"></span>
+            <span class="text-slate-500 mr-1">0</span>
+            ${palette.map((c) => `<span class="inline-block w-3.5 h-2.5 rounded-xs" style="background:${c}"></span>`).join("")}
+            <span class="text-slate-600 font-semibold ml-1">Maks ${fmtNum(maxVal)}</span>
+          </div>`;
+      }
+
+      setTimeout(() => {
+        entry.map.invalidateSize();
+        if (entry.bounds && entry.bounds.isValid()) {
+          entry.map.fitBounds(entry.bounds, { padding: [10, 10] });
+        }
+      }, 90);
+    }
+
     function renderPeopleProvSection(kind) {
       const domain = state.domains?.[kind];
       if (!domain) return;
@@ -4101,6 +4265,29 @@
       const canvasId = isMuz ? "chart-muzaki-prov" : "chart-mustahik-prov";
       const tbodyId = isMuz ? "muzaki-prov-table-body" : "mustahik-prov-table-body";
       const chartKey = isMuz ? "muzakiProv" : "mustahikProv";
+
+      renderProvinceChoropleth({
+        key: kind,
+        containerId: isMuz ? "map-choropleth-muzaki" : "map-choropleth-mustahik",
+        legendId: isMuz ? "legend-choropleth-muzaki" : "legend-choropleth-mustahik",
+        rows,
+        valueKey: c25Key,
+        palette: isMuz
+          ? ["#d1fae5", "#6ee7b7", "#10b981", "#047857", "#064e3b"]
+          : ["#fef3c7", "#fcd34d", "#f59e0b", "#d97706", "#92400e"],
+        unitLabel: isMuz ? "Muzaki 2025 (jiwa)" : "Mustahik 2025 (jiwa)",
+        tooltipBuilder: (provTitle, r) => {
+          if (!r || !r[c25Key]) {
+            return `<div><strong>${esc(provTitle)}</strong></div><div class="text-slate-300">Belum ada pelapor pada mode ini</div>`;
+          }
+          const yoyStr = r.yoy_pct === null || r.yoy_pct === undefined ? "-" : fmtPct(r.yoy_pct, 1, true);
+          return `
+            <div class="font-bold text-white mb-0.5">${esc(provTitle)}</div>
+            <div>${isMuz ? "Muzaki" : "Mustahik"} 2025: <strong>${fmtNum(r[c25Key])} jiwa</strong> (${yoyStr})</div>
+            <div class="text-slate-300">OPZ Melapor: ${fmtNum(r.opz_count)} lembaga</div>
+            <div class="text-slate-300">${isMuz ? "Penghimpunan" : "Penyaluran"}: ${fmtIDR(r[amtKey], true)}</div>`;
+        },
+      });
 
       const top15 = rows.slice(0, 15);
       if (state.charts[chartKey]) state.charts[chartKey].destroy();
@@ -4462,6 +4649,33 @@
           .join("");
       }
 
+      const metricLabels = {
+        total_opz: "Total OPZ Terdata",
+        laz_simzat_count: "LAZ Berizin SIMZAT",
+        baznas_count: "BAZNAS (Prov & Kab/Kota)",
+        total_amil: "SDM Amil Terdata",
+      };
+      const lemMetric = state.lembagaMapMetric || "total_opz";
+      renderProvinceChoropleth({
+        key: "lembaga",
+        containerId: "map-choropleth-lembaga",
+        legendId: "legend-choropleth-lembaga",
+        rows: lem.by_province || [],
+        valueKey: lemMetric,
+        palette: ["#d1fae5", "#6ee7b7", "#10b981", "#047857", "#064e3b"],
+        unitLabel: metricLabels[lemMetric] || "Total OPZ",
+        tooltipBuilder: (provTitle, r) => {
+          if (!r) {
+            return `<div><strong>${esc(provTitle)}</strong></div><div class="text-slate-300">Belum ada OPZ terdata</div>`;
+          }
+          return `
+            <div class="font-bold text-white mb-0.5">${esc(provTitle)}</div>
+            <div>Total OPZ: <strong>${fmtNum(r.total_opz)}</strong> (BAZNAS ${fmtNum(r.baznas_count)} · LAZ SIMZAT ${fmtNum(r.laz_simzat_count)})</div>
+            <div class="text-slate-300">Anggota FOZ: ${fmtNum(r.foz_count)} · Cabang: ${fmtNum(r.branches_count)}</div>
+            <div class="text-slate-300">SDM Amil: ${fmtNum(r.total_amil)} orang</div>`;
+        },
+      });
+
       const provTop = (lem.by_province || []).slice(0, 15);
       if (state.charts.lembagaProv) state.charts.lembagaProv.destroy();
       const provCanvas = document.getElementById("chart-lembaga-prov");
@@ -4548,13 +4762,25 @@
     document.querySelectorAll(".mus-scope-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.mustahikScope = btn.getAttribute("data-mus-scope");
-        document.querySelectorAll(".mus-scope-btn").forEach((b) => {
-          const isAct = b === btn;
-          b.className = isAct
-            ? "mus-scope-btn active h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer"
-            : "mus-scope-btn h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer";
-        });
+        _bindPillGroup(".mus-scope-btn", btn);
         renderPeopleProvSection("mustahik");
+      });
+    });
+
+    document.querySelectorAll(".lem-map-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lembagaMapMetric = btn.getAttribute("data-lem-metric");
+        _bindPillGroup(".lem-map-btn", btn);
+        renderLembagaSummaryCharts();
+      });
+    });
+
+    document.querySelectorAll("[data-reset-choro]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const entry = state.choroMaps?.[btn.getAttribute("data-reset-choro")];
+        if (entry?.map && entry?.bounds?.isValid()) {
+          entry.map.fitBounds(entry.bounds, { padding: [10, 10] });
+        }
       });
     });
 
