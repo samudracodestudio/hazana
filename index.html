@@ -133,7 +133,7 @@
   <div class="bg-[#064e3b] text-emerald-100 text-xs py-1.5 px-4 sm:px-8 flex flex-wrap items-center justify-center gap-2">
     <div class="flex items-center gap-2 text-[11px]">
       <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-      <span>Sumber Data: <strong>FOZ</strong> · <strong>SIMZAT Kemenag</strong> · <strong>LPZN BAZNAS 2025</strong> · <strong>Annual Report OPZ</strong> · <strong>Emas Antam</strong></span>
+      <span>Sumber Data: <strong>FOZ</strong> · <strong>SIMZAT Kemenag</strong> · <strong>LPZN BAZNAS 2025</strong> · <strong>Annual Report OPZ</strong> · <strong>Emas Antam</strong> · <strong>Zakat Awards, Ramadan &amp; Kurban FOZ</strong></span>
     </div>
   </div>
 
@@ -153,19 +153,28 @@
       </div>
 
       <nav class="flex flex-wrap items-center gap-1 hz-pill-track">
-        <button data-tab="overview" class="tab-btn active whitespace-nowrap px-4 py-2 text-xs font-semibold text-slate-700 transition cursor-pointer">
+        <button data-tab="overview" class="tab-btn active whitespace-nowrap px-3 py-2 text-xs font-semibold text-slate-700 transition cursor-pointer">
           Ikhtisar
         </button>
-        <button data-tab="muzaki" class="tab-btn whitespace-nowrap px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-white/80 transition cursor-pointer">
+        <button data-tab="muzaki" class="tab-btn whitespace-nowrap px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-white/80 transition cursor-pointer">
           Muzaki
         </button>
-        <button data-tab="mustahik" class="tab-btn whitespace-nowrap px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-white/80 transition cursor-pointer">
+        <button data-tab="mustahik" class="tab-btn whitespace-nowrap px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-white/80 transition cursor-pointer">
           Mustahik
         </button>
-        <button data-tab="lembaga" class="tab-btn whitespace-nowrap px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-white/80 transition cursor-pointer">
+        <button data-tab="lembaga" class="tab-btn whitespace-nowrap px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-white/80 transition cursor-pointer">
           Lembaga
         </button>
-        <button data-tab="documents" class="tab-btn whitespace-nowrap px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-white/80 transition cursor-pointer">
+        <button data-tab="awards" class="tab-btn whitespace-nowrap px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-white/80 transition cursor-pointer">
+          Zakat Awards
+        </button>
+        <button data-tab="ramadan" class="tab-btn whitespace-nowrap px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-white/80 transition cursor-pointer">
+          Ramadan
+        </button>
+        <button data-tab="kurban" class="tab-btn whitespace-nowrap px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-white/80 transition cursor-pointer">
+          Kurban
+        </button>
+        <button data-tab="documents" class="tab-btn whitespace-nowrap px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-white/80 transition cursor-pointer">
           Arsip
         </button>
       </nav>
@@ -280,6 +289,27 @@
             <div class="text-xs text-slate-600 mt-0.5">Pertumbuhan OPZ, SDM amil, direktori 852 OPZ, &amp; peta LAZ</div>
           </div>
           <span class="text-slate-700 font-bold text-sm group-hover:translate-x-0.5 transition">&rarr;</span>
+        </button>
+        <button type="button" data-jump-tab="awards" class="hz-card-sm px-5 py-3.5 text-left hover:bg-[#f7faf9] transition cursor-pointer group flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Zakat Awards FOZ</div>
+            <div class="text-xs text-slate-600 mt-0.5">385 portofolio &amp; 120 pemenang lintas edisi (2021–2025)</div>
+          </div>
+          <span class="text-indigo-700 font-bold text-sm group-hover:translate-x-0.5 transition">&rarr;</span>
+        </button>
+        <button type="button" data-jump-tab="ramadan" class="hz-card-sm px-5 py-3.5 text-left hover:bg-[#f7faf9] transition cursor-pointer group flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Ramadan Gerakan Zakat</div>
+            <div class="text-xs text-slate-600 mt-0.5">Seri 1442–1447 H, donatur, jenis dana &amp; program unggulan</div>
+          </div>
+          <span class="text-emerald-700 font-bold text-sm group-hover:translate-x-0.5 transition">&rarr;</span>
+        </button>
+        <button type="button" data-jump-tab="kurban" class="hz-card-sm px-5 py-3.5 text-left hover:bg-[#f7faf9] transition cursor-pointer group flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Kurban Gerakan Zakat</div>
+            <div class="text-xs text-slate-600 mt-0.5">Seri 1442–1447 H, hewan kurban &amp; sebaran dalam/luar negeri</div>
+          </div>
+          <span class="text-amber-700 font-bold text-sm group-hover:translate-x-0.5 transition">&rarr;</span>
         </button>
       </div>
 
@@ -1185,12 +1215,433 @@
       </div>
     </section>
 
+    <!-- TAB 5: ZAKAT AWARDS (2021-2025) -->
+    <section id="tab-awards" class="hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="hz-card-sm p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Portofolio Terdaftar</span>
+            <div id="za-kpi-total" class="mt-3 text-[28px] font-extrabold tracking-tight leading-none text-[#064e3b] tabular-nums">-</div>
+          </div>
+          <div id="za-kpi-total-sub" class="mt-2.5 text-xs text-slate-500 leading-snug">-</div>
+        </div>
+        <div class="hz-card-sm p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Pemenang &amp; Penghargaan</span>
+            <div id="za-kpi-winners" class="mt-3 text-[28px] font-extrabold tracking-tight leading-none text-amber-700 tabular-nums">-</div>
+          </div>
+          <div id="za-kpi-winners-sub" class="mt-2.5 text-xs text-slate-500 leading-snug">-</div>
+        </div>
+        <div class="hz-card-sm p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">OPZ Berpartisipasi &amp; Juara</span>
+            <div id="za-kpi-orgs" class="mt-3 text-[28px] font-extrabold tracking-tight leading-none text-slate-900 tabular-nums">-</div>
+          </div>
+          <div id="za-kpi-orgs-sub" class="mt-2.5 text-xs text-slate-500 leading-snug">-</div>
+        </div>
+        <div class="hz-card-sm p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Cakupan Edisi</span>
+            <div id="za-kpi-editions" class="mt-3 text-[28px] font-extrabold tracking-tight leading-none text-indigo-800 tabular-nums">-</div>
+          </div>
+          <div id="za-kpi-editions-sub" class="mt-2.5 text-xs text-slate-500 leading-snug">-</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="hz-card p-6 space-y-4">
+          <div>
+            <h2 class="text-base font-bold tracking-tight text-slate-900">Partisipasi &amp; Pemenang per Edisi (2021–2025)</h2>
+            <p class="text-[13px] text-slate-500 leading-relaxed">Perbandingan portofolio terdaftar vs penerima penghargaan di setiap gelaran FOZ</p>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-awards-edition"></canvas>
+          </div>
+        </div>
+
+        <div class="hz-card p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold tracking-tight text-slate-900">Top 12 Kategori Inisiatif</h2>
+              <p class="text-[13px] text-slate-500 leading-relaxed">Bidang program, penggalangan dana, dan tata kelola yang paling banyak diajukan</p>
+            </div>
+            <div class="hz-pill-track text-xs">
+              <button type="button" data-za-cat="all" class="za-cat-btn active h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
+                Semua Pendaftar
+              </button>
+              <button type="button" data-za-cat="winners" class="za-cat-btn h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+                Hanya Pemenang
+              </button>
+            </div>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-awards-category"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="hz-card p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold tracking-tight text-slate-900">Hall of Fame: Top 15 OPZ Peraih Zakat Awards (2021–2025)</h2>
+            <p class="text-[13px] text-slate-500">Diurutkan berdasarkan total penghargaan lintas edisi dan bobot predikat (klik nama OPZ untuk melihat profil)</p>
+          </div>
+          <span class="text-[11px] text-slate-500 font-medium">Rekap resmi FOZ (ZIW 2021, ZA 2022, ZA 2024, ZA 2025)</span>
+        </div>
+        <div id="za-hall-of-fame" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+      </div>
+
+      <div class="hz-card p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold tracking-tight text-slate-900">Katalog Program &amp; Pemenang Zakat Awards</h2>
+            <p id="za-filter-summary" class="text-[13px] text-slate-500">Memuat katalog...</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="za-search" type="text" placeholder="Cari program, lembaga, atau kategori..." class="hz-input h-9 px-4 text-xs w-56 sm:w-64" />
+            <select id="za-filter-edition" class="hz-select"><option value="">Semua Edisi</option></select>
+            <select id="za-filter-track" class="hz-select"><option value="">Semua Track</option></select>
+            <select id="za-filter-category" class="hz-select"><option value="">Semua Kategori</option></select>
+            <select id="za-filter-status" class="hz-select">
+              <option value="">Semua Status</option>
+              <option value="winners">Hanya Pemenang</option>
+              <option value="showcase">Finalis / Showcase</option>
+              <option value="Platinum">Platinum</option>
+              <option value="Gold">Gold</option>
+              <option value="Silver">Silver</option>
+              <option value="Bronze">Bronze</option>
+              <option value="Awardee">Awardee</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="text-slate-500 uppercase text-[11px] font-semibold border-b border-slate-100">
+              <tr>
+                <th class="py-2.5 px-3">Edisi &amp; Track</th>
+                <th class="py-2.5 px-3">Program / Inisiatif</th>
+                <th class="py-2.5 px-3">Lembaga &amp; Skala</th>
+                <th class="py-2.5 px-3">Kategori</th>
+                <th class="py-2.5 px-3 text-center">Penghargaan</th>
+                <th class="py-2.5 px-3 text-right">Profil</th>
+              </tr>
+            </thead>
+            <tbody id="za-table-body" class="divide-y divide-slate-100/80"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: RAMADAN GERAKAN ZAKAT (1442-1447 H / 2021-2026) -->
+    <section id="tab-ramadan" class="hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="hz-card-sm p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Penghimpunan 1447 H</span>
+              <span id="ram-kpi-yoy" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap shrink-0">-</span>
+            </div>
+            <div id="ram-kpi-himp" class="mt-3 text-[28px] font-extrabold tracking-tight leading-none text-[#064e3b] tabular-nums">-</div>
+          </div>
+          <div id="ram-kpi-himp-sub" class="mt-2.5 text-xs text-slate-500 leading-snug">-</div>
+        </div>
+        <div class="hz-card-sm p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Penyaluran 1447 H</span>
+            <div id="ram-kpi-sal" class="mt-3 text-[28px] font-extrabold tracking-tight leading-none text-slate-900 tabular-nums">-</div>
+          </div>
+          <div id="ram-kpi-sal-sub" class="mt-2.5 text-xs text-slate-500 leading-snug">-</div>
+        </div>
+        <div class="hz-card-sm p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Donatur / Muzaki</span>
+            <div id="ram-kpi-muz" class="mt-3 text-[28px] font-extrabold tracking-tight leading-none text-emerald-700 tabular-nums">-</div>
+          </div>
+          <div id="ram-kpi-muz-sub" class="mt-2.5 text-xs text-slate-500 leading-snug">-</div>
+        </div>
+        <div class="hz-card-sm p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Penerima Manfaat 1447 H</span>
+            <div id="ram-kpi-pm" class="mt-3 text-[28px] font-extrabold tracking-tight leading-none text-amber-700 tabular-nums">-</div>
+          </div>
+          <div id="ram-kpi-pm-sub" class="mt-2.5 text-xs text-slate-500 leading-snug">-</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="hz-card p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold tracking-tight text-slate-900">Tren Penghimpunan Ramadan (2021–2026)</h2>
+              <p class="text-[13px] text-slate-500 leading-relaxed">Label sumbu menampilkan jumlah OPZ pelapor (catatan: 1445 H/2024 belum tersedia di arsip terpisah)</p>
+            </div>
+            <div class="hz-pill-track text-xs">
+              <button type="button" data-ram-trend="total" class="ram-trend-btn active h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
+                Total Agregat
+              </button>
+              <button type="button" data-ram-trend="avg" class="ram-trend-btn h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+                Rata-rata per OPZ
+              </button>
+            </div>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-ramadan-trend"></canvas>
+          </div>
+        </div>
+
+        <div class="hz-card p-6 space-y-4">
+          <div>
+            <h2 class="text-base font-bold tracking-tight text-slate-900">Komposisi Jenis Dana Ramadan 1447 H</h2>
+            <p id="ram-fund-sub" class="text-[13px] text-slate-500 leading-relaxed">Rincian Zakat Maal, Infaq/Sedekah, Zakat Fitrah, dan sisa agregat yang belum dirinci</p>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-ramadan-fund"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="hz-card p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold tracking-tight text-slate-900">Sebaran Penyaluran Ramadan 1447 H</h2>
+              <p class="text-[13px] text-slate-500 leading-relaxed">Jumlah OPZ pelapor yang menjangkau wilayah dalam negeri maupun luar negeri</p>
+            </div>
+            <div class="hz-pill-track text-xs">
+              <button type="button" data-ram-geo="prov" class="ram-geo-btn active h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
+                Provinsi (Dalam Negeri)
+              </button>
+              <button type="button" data-ram-geo="country" class="ram-geo-btn h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+                Negara (Luar Negeri)
+              </button>
+            </div>
+          </div>
+          <div class="h-72">
+            <canvas id="chart-ramadan-geo"></canvas>
+          </div>
+        </div>
+
+        <div class="hz-card p-6 space-y-4">
+          <div>
+            <h2 class="text-base font-bold tracking-tight text-slate-900">Distribusi per Skala OPZ (1447 H)</h2>
+            <p class="text-[13px] text-slate-500 leading-relaxed">Perbandingan penghimpunan dan penyaluran pada OPZ Nasional, Provinsi, dan Kab/Kota</p>
+          </div>
+          <div class="h-56">
+            <canvas id="chart-ramadan-scale"></canvas>
+          </div>
+          <div id="ram-scale-notes" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px]"></div>
+        </div>
+      </div>
+
+      <div class="hz-card p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold tracking-tight text-slate-900">Kinerja OPZ Ramadan 1447 H / 2026</h2>
+            <p id="ram-table-summary" class="text-[13px] text-slate-500">Memuat daftar OPZ...</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="ram-search" type="text" placeholder="Cari nama OPZ..." class="hz-input h-9 px-4 text-xs w-52" />
+            <select id="ram-skala" class="hz-select">
+              <option value="">Semua Skala</option>
+              <option value="Nasional">Nasional</option>
+              <option value="Provinsi">Provinsi</option>
+              <option value="Kab/Kota">Kab/Kota</option>
+            </select>
+            <select id="ram-sort" class="hz-select">
+              <option value="himp_desc">Urut: Penghimpunan Tertinggi</option>
+              <option value="sal_desc">Urut: Penyaluran Tertinggi</option>
+              <option value="muz_desc">Urut: Muzaki Terbanyak</option>
+              <option value="pm_desc">Urut: Penerima Manfaat Terbanyak</option>
+              <option value="yoy_desc">Urut: Pertumbuhan YoY Tertinggi</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="text-slate-500 uppercase text-[11px] font-semibold border-b border-slate-100">
+              <tr>
+                <th class="py-2.5 px-3">#</th>
+                <th class="py-2.5 px-3">Lembaga</th>
+                <th class="py-2.5 px-3">Skala</th>
+                <th class="py-2.5 px-3 text-right">Penghimpunan 1447 H</th>
+                <th class="py-2.5 px-3 text-right">YoY vs 1446 H</th>
+                <th class="py-2.5 px-3 text-right">Penyaluran 1447 H</th>
+                <th class="py-2.5 px-3 text-right">Muzaki</th>
+                <th class="py-2.5 px-3 text-right">Penerima Manfaat</th>
+              </tr>
+            </thead>
+            <tbody id="ram-table-body" class="divide-y divide-slate-100/80 tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="hz-card p-6">
+        <details class="hz-disclosure">
+          <summary class="flex items-center justify-between text-xs font-semibold text-slate-700 hover:text-emerald-800 cursor-pointer select-none">
+            <span id="ram-prog-summary">Lihat katalog program unggulan OPZ di Ramadan 1447 H</span>
+            <svg class="hz-chevron w-4 h-4 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="overflow-x-auto pt-4">
+            <table class="w-full text-xs text-left">
+              <thead class="text-slate-500 uppercase text-[11px] font-semibold border-b border-slate-100">
+                <tr>
+                  <th class="py-2 px-3">Lembaga</th>
+                  <th class="py-2 px-3">Nama Program</th>
+                  <th class="py-2 px-3 text-right">Target Penyaluran</th>
+                  <th class="py-2 px-3 text-right">Target PM</th>
+                  <th class="py-2 px-3">Ringkasan</th>
+                </tr>
+              </thead>
+              <tbody id="ram-prog-table-body" class="divide-y divide-slate-100/80 tabular-nums"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB 7: KURBAN GERAKAN ZAKAT (1442-1447 H / 2021-2026) -->
+    <section id="tab-kurban" class="hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="hz-card-sm p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Penghimpunan 1447 H</span>
+              <span id="kur-kpi-yoy" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 whitespace-nowrap shrink-0">-</span>
+            </div>
+            <div id="kur-kpi-himp" class="mt-3 text-[28px] font-extrabold tracking-tight leading-none text-[#064e3b] tabular-nums">-</div>
+          </div>
+          <div id="kur-kpi-himp-sub" class="mt-2.5 text-xs text-slate-500 leading-snug">-</div>
+        </div>
+        <div class="hz-card-sm p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Pekurban 1447 H</span>
+            <div id="kur-kpi-pk" class="mt-3 text-[28px] font-extrabold tracking-tight leading-none text-slate-900 tabular-nums">-</div>
+          </div>
+          <div id="kur-kpi-pk-sub" class="mt-2.5 text-xs text-slate-500 leading-snug">-</div>
+        </div>
+        <div class="hz-card-sm p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Penerima Manfaat Kurban</span>
+            <div id="kur-kpi-pm" class="mt-3 text-[28px] font-extrabold tracking-tight leading-none text-amber-700 tabular-nums">-</div>
+          </div>
+          <div id="kur-kpi-pm-sub" class="mt-2.5 text-xs text-slate-500 leading-snug">-</div>
+        </div>
+        <div class="hz-card-sm p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Hewan Tercatat</span>
+            <div id="kur-kpi-hewan" class="mt-3 text-[28px] font-extrabold tracking-tight leading-none text-emerald-800 tabular-nums">-</div>
+          </div>
+          <div id="kur-kpi-hewan-sub" class="mt-2.5 text-xs text-slate-500 leading-snug">-</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="hz-card p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold tracking-tight text-slate-900">Tren Penghimpunan Kurban (2021–2026)</h2>
+              <p class="text-[13px] text-slate-500 leading-relaxed">Label sumbu menyertakan jumlah OPZ pelapor (1444 H/2023 hanya 37 OPZ pelapor)</p>
+            </div>
+            <div class="hz-pill-track text-xs">
+              <button type="button" data-kur-trend="total" class="kur-trend-btn active h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
+                Total Agregat
+              </button>
+              <button type="button" data-kur-trend="avg" class="kur-trend-btn h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+                Rata-rata per OPZ
+              </button>
+            </div>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-kurban-trend"></canvas>
+          </div>
+        </div>
+
+        <div class="hz-card p-6 space-y-4">
+          <div>
+            <h2 class="text-base font-bold tracking-tight text-slate-900">Distribusi per Skala OPZ (1447 H)</h2>
+            <p class="text-[13px] text-slate-500 leading-relaxed">Komposisi penghimpunan, pekurban, dan hewan kurban menurut skala lembaga</p>
+          </div>
+          <div class="h-56">
+            <canvas id="chart-kurban-scale"></canvas>
+          </div>
+          <div id="kur-scale-notes" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px]"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="hz-card p-6 space-y-4">
+          <div>
+            <h2 class="text-base font-bold tracking-tight text-slate-900">Top 15 Provinsi Penyaluran Kurban (Dalam Negeri)</h2>
+            <p class="text-[13px] text-slate-500 leading-relaxed">Jumlah OPZ pelapor yang menyalurkan hewan kurban di masing-masing provinsi pada 1447 H</p>
+          </div>
+          <div class="h-72">
+            <canvas id="chart-kurban-prov"></canvas>
+          </div>
+        </div>
+
+        <div class="hz-card p-6 space-y-4">
+          <div>
+            <h2 class="text-base font-bold tracking-tight text-slate-900">Jangkauan Kurban Luar Negeri (1447 H)</h2>
+            <p class="text-[13px] text-slate-500 leading-relaxed">Negara tujuan solidaritas kurban OPZ anggota FOZ berdasarkan jumlah lembaga pelapor</p>
+          </div>
+          <div class="h-72">
+            <canvas id="chart-kurban-country"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div id="kur-notes-banner" class="rounded-2xl bg-amber-50/80 border border-amber-200/70 px-5 py-3.5 text-xs text-amber-900 space-y-1"></div>
+
+      <div class="hz-card p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold tracking-tight text-slate-900">Kinerja OPZ Kurban 1447 H / 2026</h2>
+            <p id="kur-table-summary" class="text-[13px] text-slate-500">Memuat daftar OPZ...</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="kur-search" type="text" placeholder="Cari nama OPZ..." class="hz-input h-9 px-4 text-xs w-52" />
+            <select id="kur-skala" class="hz-select">
+              <option value="">Semua Skala</option>
+              <option value="Nasional">Nasional</option>
+              <option value="Provinsi">Provinsi</option>
+              <option value="Kab/Kota">Kab/Kota</option>
+            </select>
+            <select id="kur-sort" class="hz-select">
+              <option value="himp_desc">Urut: Penghimpunan Tertinggi</option>
+              <option value="pk_desc">Urut: Pekurban Terbanyak</option>
+              <option value="pm_desc">Urut: Penerima Manfaat Terbanyak</option>
+              <option value="hewan_desc">Urut: Hewan Terbanyak</option>
+              <option value="yoy_desc">Urut: Pertumbuhan YoY Tertinggi</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left">
+            <thead class="text-slate-500 uppercase text-[11px] font-semibold border-b border-slate-100">
+              <tr>
+                <th class="py-2.5 px-3">#</th>
+                <th class="py-2.5 px-3">Lembaga</th>
+                <th class="py-2.5 px-3">Skala</th>
+                <th class="py-2.5 px-3 text-right">Penghimpunan 1447 H</th>
+                <th class="py-2.5 px-3 text-right">YoY vs 1446 H</th>
+                <th class="py-2.5 px-3 text-right">Pekurban</th>
+                <th class="py-2.5 px-3 text-right">Domba/Kambing</th>
+                <th class="py-2.5 px-3 text-right">Sapi/Kerbau</th>
+                <th class="py-2.5 px-3 text-right">Penerima Manfaat</th>
+              </tr>
+            </thead>
+            <tbody id="kur-table-body" class="divide-y divide-slate-100/80 tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 pt-2">
     <div class="border-t border-slate-200/80 pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-slate-500">
       <div><strong class="text-slate-700">HAZANA 1.0</strong> · Harmoni Zakat Nasional · Forum Zakat (FOZ)</div>
-      <div>Sumber primer: LPZN BAZNAS 2019–2025 · SIMZAT Kemenag RI · Direktori FOZ · Annual Report OPZ · Logam Mulia Antam</div>
+      <div>Sumber primer: LPZN BAZNAS 2019–2025 · SIMZAT Kemenag RI · Direktori FOZ · Zakat Awards 2021–2025 · Ramadan &amp; Kurban 1442–1447 H · Emas Antam</div>
     </div>
   </footer>
 
@@ -1219,6 +1670,9 @@
     const state = {
       overview: null,
       domains: null,
+      awards: null,
+      ramadan: null,
+      kurban: null,
       trends: null,
       zakatGold: null,
       trendMode: "on_bs",
@@ -1228,6 +1682,10 @@
       orgTrendMode: "laz_scale",
       muzakiScope: "all",
       mustahikScope: "all",
+      awardsCatMode: "all",
+      ramTrendMode: "total",
+      ramGeoMode: "prov",
+      kurTrendMode: "total",
       lembagaSubTab: "summary",
       filters: null,
       dirPage: 1,
@@ -1285,6 +1743,9 @@
       if (path === "/api/filters") return loadStaticJson("filters.json");
       if (path === "/api/overview") return loadStaticJson("overview.json");
       if (path === "/api/domains") return loadStaticJson("domains.json");
+      if (path === "/api/zakat-awards") return loadStaticJson("zakat_awards.json");
+      if (path === "/api/ramadan") return loadStaticJson("ramadan.json");
+      if (path === "/api/kurban") return loadStaticJson("kurban.json");
       if (path === "/api/zakat-gold") return loadStaticJson("zakat_gold.json");
       if (path === "/api/trends") {
         const d = await loadStaticJson("trends.json");
@@ -1500,7 +1961,7 @@
       document.querySelectorAll(".tab-btn").forEach((b) => {
         b.classList.toggle("active", b.getAttribute("data-tab") === target);
       });
-      ["overview", "muzaki", "mustahik", "lembaga", "documents"].forEach((id) => {
+      ["overview", "muzaki", "mustahik", "lembaga", "awards", "ramadan", "kurban", "documents"].forEach((id) => {
         const el = document.getElementById("tab-" + id);
         if (el) el.classList.toggle("hidden", id !== target);
       });
@@ -1510,6 +1971,12 @@
         renderMustahikTab();
       } else if (target === "lembaga") {
         renderLembagaTab();
+      } else if (target === "awards") {
+        ensureAwardsLoaded();
+      } else if (target === "ramadan") {
+        ensureRamadanLoaded();
+      } else if (target === "kurban") {
+        ensureKurbanLoaded();
       }
     }
 
@@ -4089,6 +4556,668 @@
         });
         renderPeopleProvSection("mustahik");
       });
+    });
+
+    // === Modul FOZ: Zakat Awards, Ramadan, dan Kurban ===
+    function _bindPillGroup(selector, activeBtn) {
+      document.querySelectorAll(selector).forEach((b) => {
+        const isAct = b === activeBtn;
+        b.className = isAct
+          ? `${selector.slice(1)} active h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer`
+          : `${selector.slice(1)} h-[30px] inline-flex items-center whitespace-nowrap px-3.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer`;
+      });
+    }
+
+    function _renderOrgCellHtml(row) {
+      const av = avatarHtml({ nama_standar: row.org_name, logo_filename: row.logo_filename, jenis_lembaga: row.jenis_lembaga || "LAZ" }, "w-7 h-7");
+      const nameHtml = row.organization_id
+        ? `<button type="button" onclick="openOrgDrawer('${esc(row.organization_id)}')" class="font-semibold text-slate-900 hover:text-emerald-700 hover:underline text-left cursor-pointer">${esc(row.org_name)}</button>`
+        : `<span class="font-semibold text-slate-800">${esc(row.org_name)}</span>`;
+      return `<div class="flex items-center gap-2.5">${av}<div class="min-w-0">${nameHtml}</div></div>`;
+    }
+
+    function _awardTierBadgeHtml(row) {
+      if (!row.is_winner) {
+        if (row.is_showcase) {
+          return `<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 text-sky-700">Showcase</span>`;
+        }
+        return `<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-600">Peserta</span>`;
+      }
+      const tier = row.award_tier || "Awardee";
+      const clsMap = {
+        Platinum: "bg-indigo-100 text-indigo-800",
+        Gold: "bg-amber-100 text-amber-800",
+        Silver: "bg-slate-200 text-slate-800",
+        Bronze: "bg-orange-100 text-orange-800",
+        Awardee: "bg-emerald-100 text-emerald-800",
+      };
+      const cls = clsMap[tier] || "bg-emerald-100 text-emerald-800";
+      const scoreTxt = row.score ? ` · ${fmtDec(row.score, 2, 2)}` : "";
+      return `<span class="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold ${cls}">${esc(tier)}${scoreTxt}</span>`;
+    }
+
+    function _renderSeasonalTrendChart(chartKey, canvasId, trendRows, mode, barColor) {
+      if (state.charts[chartKey]) state.charts[chartKey].destroy();
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || !trendRows?.length) return;
+      const isAvg = mode === "avg";
+      state.charts[chartKey] = new Chart(canvas, {
+        type: "bar",
+        data: {
+          labels: trendRows.map((r) => `${r.tahun_hijriah} (${r.opz_count} OPZ)`),
+          datasets: [
+            {
+              label: isAvg ? "Rata-rata per OPZ" : "Total Penghimpunan Tercatat",
+              data: trendRows.map((r) => Number((((isAvg ? r.avg_per_opz_rp : r.penghimpunan_rp) || 0) / 1e9).toFixed(2))),
+              backgroundColor: barColor,
+              borderRadius: 8,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${fmtIDR(ctx.parsed.y * 1e9, true)}`,
+                afterBody: (items) => {
+                  const r = trendRows[items[0]?.dataIndex];
+                  if (!r) return [];
+                  return [
+                    `  • OPZ Pelapor: ${fmtNum(r.opz_count)} lembaga`,
+                    `  • Tahun Masehi: ${r.tahun_masehi}`,
+                  ];
+                },
+              },
+            },
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+            y: { beginAtZero: true, ticks: { callback: (v) => `Rp ${fmtNum(v)} M` } },
+          },
+        },
+      });
+    }
+
+    function _renderGeoBarChart(chartKey, canvasId, items, labelField, barColor, unitLabel) {
+      if (state.charts[chartKey]) state.charts[chartKey].destroy();
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const top = (items || []).slice(0, 15);
+      state.charts[chartKey] = new Chart(canvas, {
+        type: "bar",
+        data: {
+          labels: top.map((r) => r[labelField]),
+          datasets: [
+            {
+              label: unitLabel,
+              data: top.map((r) => r.opz_count || 0),
+              backgroundColor: barColor,
+              borderRadius: 6,
+            },
+          ],
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (ctx) => `${fmtNum(ctx.parsed.x)} OPZ pelapor` } },
+          },
+          scales: {
+            x: { beginAtZero: true, ticks: { precision: 0 } },
+            y: { grid: { display: false }, ticks: { font: { size: 11 } } },
+          },
+        },
+      });
+    }
+
+    async function ensureAwardsLoaded() {
+      if (!state.awards) {
+        state.awards = await apiGet("/api/zakat-awards");
+        const f = state.awards.filters || {};
+        const addOpts = (id, vals) => {
+          const el = document.getElementById(id);
+          if (!el || el.options.length > 1) return;
+          (vals || []).forEach((v) => {
+            const opt = document.createElement("option");
+            opt.value = String(v);
+            opt.textContent = String(v);
+            el.appendChild(opt);
+          });
+        };
+        addOpts("za-filter-edition", f.editions);
+        addOpts("za-filter-track", f.tracks);
+        addOpts("za-filter-category", f.categories);
+      }
+      renderAwardsTab();
+    }
+
+    function renderAwardsCategoryChart() {
+      const za = state.awards;
+      if (!za) return;
+      const onlyWin = state.awardsCatMode === "winners";
+      const rows = [...(za.by_category || [])]
+        .sort((a, b) => (onlyWin ? b.winners - a.winners : b.participants - a.participants))
+        .slice(0, 12);
+      if (state.charts.awardsCategory) state.charts.awardsCategory.destroy();
+      const canvas = document.getElementById("chart-awards-category");
+      if (!canvas) return;
+      state.charts.awardsCategory = new Chart(canvas, {
+        type: "bar",
+        data: {
+          labels: rows.map((r) => r.category),
+          datasets: onlyWin
+            ? [{ label: "Pemenang", data: rows.map((r) => r.winners), backgroundColor: "#d97706", borderRadius: 6 }]
+            : [
+                { label: "Total Pendaftar", data: rows.map((r) => r.participants), backgroundColor: "#064e3b", borderRadius: 6 },
+                { label: "Pemenang", data: rows.map((r) => r.winners), backgroundColor: "#d97706", borderRadius: 6 },
+              ],
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: {
+            x: { beginAtZero: true, ticks: { precision: 0 } },
+            y: { grid: { display: false }, ticks: { font: { size: 10 } } },
+          },
+        },
+      });
+    }
+
+    function renderAwardsCatalogTable() {
+      const za = state.awards;
+      if (!za) return;
+      const q = (document.getElementById("za-search")?.value || "").trim().toLowerCase();
+      const ed = document.getElementById("za-filter-edition")?.value || "";
+      const trk = document.getElementById("za-filter-track")?.value || "";
+      const cat = document.getElementById("za-filter-category")?.value || "";
+      const st = document.getElementById("za-filter-status")?.value || "";
+
+      const filtered = (za.entries || []).filter((e) => {
+        if (ed && String(e.edition_year) !== ed) return false;
+        if (trk && e.track !== trk) return false;
+        if (cat && e.category !== cat) return false;
+        if (st === "winners" && !e.is_winner) return false;
+        if (st === "showcase" && !e.is_showcase) return false;
+        if (["Platinum", "Gold", "Silver", "Bronze", "Awardee"].includes(st) && e.award_tier !== st) return false;
+        if (q) {
+          const hay = `${e.program_name} ${e.org_name} ${e.category} ${e.track} ${e.summary || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const sumEl = document.getElementById("za-filter-summary");
+      if (sumEl) {
+        const winCnt = filtered.filter((x) => x.is_winner === 1).length;
+        sumEl.textContent = `Menampilkan ${fmtNum(filtered.length)} portofolio (${fmtNum(winCnt)} pemenang)`;
+      }
+
+      const tbody = document.getElementById("za-table-body");
+      if (!tbody) return;
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">Tidak ada portofolio yang sesuai dengan filter.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered
+        .slice(0, 180)
+        .map(
+          (e) => `
+          <tr class="hover:bg-slate-50/90 align-top">
+            <td class="py-2.5 px-3 whitespace-nowrap">
+              <div class="font-bold text-slate-900">${esc(e.edition_label)}</div>
+              <div class="text-[11px] text-slate-500">${esc(e.track)}</div>
+            </td>
+            <td class="py-2.5 px-3 max-w-md">
+              <div class="font-semibold text-slate-900 leading-snug">${esc(e.program_name)}</div>
+              ${e.summary ? `<div class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">${esc(e.summary)}</div>` : ""}
+              ${e.sdgs ? `<div class="text-[10px] text-emerald-700 mt-0.5 truncate" title="${esc(e.sdgs)}">${esc(e.sdgs)}</div>` : ""}
+            </td>
+            <td class="py-2.5 px-3">
+              ${_renderOrgCellHtml(e)}
+              <div class="text-[10px] text-slate-500 mt-0.5 pl-9">${esc(e.skala || "-")}</div>
+            </td>
+            <td class="py-2.5 px-3 text-slate-700 whitespace-nowrap">${esc(e.category)}</td>
+            <td class="py-2.5 px-3 text-center whitespace-nowrap">${_awardTierBadgeHtml(e)}</td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap">
+              ${
+                e.profile_url
+                  ? `<a href="${esc(e.profile_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-semibold text-[11px]">Buka &rarr;</a>`
+                  : `<span class="text-slate-300">-</span>`
+              }
+            </td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    function renderAwardsTab() {
+      const za = state.awards;
+      if (!za) return;
+      const s = za.summary || {};
+      const tc = s.tier_counts || {};
+
+      document.getElementById("za-kpi-total").textContent = fmtNum(s.total_entries);
+      document.getElementById("za-kpi-total-sub").textContent = `${fmtNum(s.linked_entries)} dari ${fmtNum(s.total_entries)} portofolio tertaut ke direktori OPZ`;
+      document.getElementById("za-kpi-winners").textContent = fmtNum(s.total_winners);
+      document.getElementById("za-kpi-winners-sub").textContent = `Platinum ${fmtNum(tc.Platinum)} · Gold ${fmtNum(tc.Gold)} · Silver ${fmtNum(tc.Silver)} · Awardee/Bronze ${fmtNum((tc.Awardee || 0) + (tc.Bronze || 0))}`;
+      document.getElementById("za-kpi-orgs").textContent = `${fmtNum(s.unique_orgs)} OPZ`;
+      document.getElementById("za-kpi-orgs-sub").textContent = `${fmtNum(s.unique_winner_orgs)} OPZ pernah meraih penghargaan`;
+      document.getElementById("za-kpi-editions").textContent = `${fmtNum(s.editions_count)} Edisi`;
+      document.getElementById("za-kpi-editions-sub").textContent = `ZIW 2021 · ZA 2022 · ZA 2024 · ZA 2025`;
+
+      const eds = za.by_edition || [];
+      if (state.charts.awardsEdition) state.charts.awardsEdition.destroy();
+      const edCanvas = document.getElementById("chart-awards-edition");
+      if (edCanvas && eds.length) {
+        state.charts.awardsEdition = new Chart(edCanvas, {
+          type: "bar",
+          data: {
+            labels: eds.map((r) => `${r.edition_label} (${r.unique_orgs} OPZ)`),
+            datasets: [
+              { label: "Total Portofolio", data: eds.map((r) => r.participants), backgroundColor: "#064e3b", borderRadius: 6 },
+              { label: "Pemenang", data: eds.map((r) => r.winners), backgroundColor: "#d97706", borderRadius: 6 },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } },
+            scales: {
+              x: { grid: { display: false } },
+              y: { beginAtZero: true, ticks: { precision: 0 } },
+            },
+          },
+        });
+      }
+
+      renderAwardsCategoryChart();
+
+      const hof = document.getElementById("za-hall-of-fame");
+      if (hof) {
+        hof.innerHTML = (za.top_orgs || [])
+          .slice(0, 15)
+          .map(
+            (o, idx) => `
+            <div class="rounded-2xl bg-[#f7faf9] p-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-6 h-6 rounded-full bg-white text-[11px] font-bold text-slate-600 flex items-center justify-center shrink-0">${idx + 1}</span>
+                ${_renderOrgCellHtml(o)}
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-xs font-extrabold text-amber-800">${fmtNum(o.total_winners)} Juara</div>
+                <div class="text-[10px] text-slate-500">${o.platinum ? `P:${o.platinum} ` : ""}${o.gold ? `G:${o.gold} ` : ""}${o.silver ? `S:${o.silver} ` : ""}${o.awardee + o.bronze ? `Lain:${o.awardee + o.bronze}` : ""}</div>
+              </div>
+            </div>`
+          )
+          .join("");
+      }
+
+      renderAwardsCatalogTable();
+    }
+
+    async function ensureRamadanLoaded() {
+      if (!state.ramadan) {
+        state.ramadan = await apiGet("/api/ramadan");
+      }
+      renderRamadanTab();
+    }
+
+    function renderRamadanGeoChart() {
+      const ram = state.ramadan;
+      if (!ram) return;
+      if (state.ramGeoMode === "country") {
+        _renderGeoBarChart("ramadanGeo", "chart-ramadan-geo", ram.countries, "country", "#4f46e5", "OPZ Menjangkau Negara Ini");
+      } else {
+        _renderGeoBarChart("ramadanGeo", "chart-ramadan-geo", ram.provinces, "provinsi", "#059669", "OPZ Menjangkau Provinsi Ini");
+      }
+    }
+
+    function renderRamadanTable() {
+      const ram = state.ramadan;
+      if (!ram) return;
+      const q = (document.getElementById("ram-search")?.value || "").trim().toLowerCase();
+      const sk = document.getElementById("ram-skala")?.value || "";
+      const sort = document.getElementById("ram-sort")?.value || "himp_desc";
+
+      let rows = (ram.leaderboard || []).filter((r) => {
+        if (sk && r.skala !== sk) return false;
+        if (q && !String(r.org_name || "").toLowerCase().includes(q)) return false;
+        return true;
+      });
+      rows = [...rows].sort((a, b) => {
+        if (sort === "sal_desc") return (b.penyaluran_rp || 0) - (a.penyaluran_rp || 0);
+        if (sort === "muz_desc") return (b.jumlah_muzaki || 0) - (a.jumlah_muzaki || 0);
+        if (sort === "pm_desc") return (b.jumlah_pm || 0) - (a.jumlah_pm || 0);
+        if (sort === "yoy_desc") return (b.yoy_pct ?? -9999) - (a.yoy_pct ?? -9999);
+        return (b.penghimpunan_rp || 0) - (a.penghimpunan_rp || 0);
+      });
+
+      const sumEl = document.getElementById("ram-table-summary");
+      if (sumEl) {
+        const totH = rows.reduce((acc, r) => acc + (r.penghimpunan_rp || 0), 0);
+        sumEl.textContent = `${fmtNum(rows.length)} OPZ · Total himpunan terfilter ${fmtIDR(totH, true)}`;
+      }
+      const tbody = document.getElementById("ram-table-body");
+      if (!tbody) return;
+      tbody.innerHTML = rows
+        .map(
+          (r, idx) => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2 px-3 text-slate-400 font-semibold">${idx + 1}</td>
+            <td class="py-2 px-3">${_renderOrgCellHtml(r)}</td>
+            <td class="py-2 px-3 text-slate-600">${esc(r.skala || "-")}</td>
+            <td class="py-2 px-3 text-right font-bold text-emerald-900">${fmtIDR(r.penghimpunan_rp, true)}</td>
+            <td class="py-2 px-3 text-right">${_zgPctBadge(r.yoy_pct)}</td>
+            <td class="py-2 px-3 text-right text-slate-700">${fmtIDR(r.penyaluran_rp, true)}</td>
+            <td class="py-2 px-3 text-right text-slate-700">${fmtNum(r.jumlah_muzaki)}</td>
+            <td class="py-2 px-3 text-right text-slate-700">${fmtNum(r.jumlah_pm)}</td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    function renderRamadanTab() {
+      const ram = state.ramadan;
+      if (!ram) return;
+      const lt = ram.latest || {};
+      const yoy = lt.same_entity_yoy || {};
+      const fc = lt.fund_composition || {};
+
+      document.getElementById("ram-kpi-himp").textContent = fmtIDR(lt.penghimpunan_rp, true);
+      document.getElementById("ram-kpi-himp-sub").textContent = `${fmtNum(lt.opz_count)} OPZ pelapor (${yoy.naik_count || 0} naik, ${yoy.turun_count || 0} turun vs 1446 H)`;
+      _renderDomainYoyBadge(document.getElementById("ram-kpi-yoy"), yoy.yoy_pct);
+
+      document.getElementById("ram-kpi-sal").textContent = fmtIDR(lt.penyaluran_rp, true);
+      document.getElementById("ram-kpi-sal-sub").textContent = `Rasio penyaluran langsung ${fmtDec(lt.acr_pct, 1, 1)}% selama Ramadan`;
+
+      document.getElementById("ram-kpi-muz").textContent = fmtNum(lt.jumlah_muzaki);
+      document.getElementById("ram-kpi-muz-sub").textContent = `Rata-rata ${fmtIDR(lt.avg_per_muzaki)} per donatur`;
+
+      document.getElementById("ram-kpi-pm").textContent = fmtNum(lt.jumlah_pm);
+      document.getElementById("ram-kpi-pm-sub").textContent = `Jangkauan ${fmtNum(lt.prov_coverage_count)} provinsi & ${fmtNum(lt.country_coverage_count)} negara`;
+
+      _renderSeasonalTrendChart("ramadanTrend", "chart-ramadan-trend", ram.yearly_trend, state.ramTrendMode, "#059669");
+
+      const fundSub = document.getElementById("ram-fund-sub");
+      if (fundSub) {
+        fundSub.textContent = `${fmtNum(fc.reporting_breakdown_opz)} dari ${fmtNum(lt.opz_count)} OPZ merinci jenis dana (Donatur tercatat: Infaq ${fmtNum(fc.donatur_infaq)}, Fitrah ${fmtNum(fc.donatur_fitrah)}, Maal ${fmtNum(fc.donatur_maal)})`;
+      }
+
+      if (state.charts.ramadanFund) state.charts.ramadanFund.destroy();
+      const fundCanvas = document.getElementById("chart-ramadan-fund");
+      if (fundCanvas) {
+        const fundItems = [
+          { label: "Infaq / Sedekah", val: fc.infaq_sedekah_rp || 0, color: "#10b981" },
+          { label: "Zakat Maal", val: fc.zakat_maal_rp || 0, color: "#064e3b" },
+          { label: "Zakat Fitrah", val: fc.zakat_fitrah_rp || 0, color: "#d97706" },
+          { label: "Belum Dirinci / Lainnya", val: fc.lainnya_rp || 0, color: "#cbd5e1" },
+        ];
+        state.charts.ramadanFund = new Chart(fundCanvas, {
+          type: "bar",
+          data: {
+            labels: fundItems.map((x) => x.label),
+            datasets: [{ label: "Nominal (Rp M)", data: fundItems.map((x) => Number((x.val / 1e9).toFixed(2))), backgroundColor: fundItems.map((x) => x.color), borderRadius: 8 }],
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (ctx) => fmtIDR(ctx.parsed.x * 1e9, true) } },
+            },
+            scales: {
+              x: { beginAtZero: true, ticks: { callback: (v) => `Rp ${fmtNum(v)} M` } },
+              y: { grid: { display: false } },
+            },
+          },
+        });
+      }
+
+      renderRamadanGeoChart();
+
+      const scales = ram.by_scale || [];
+      if (state.charts.ramadanScale) state.charts.ramadanScale.destroy();
+      const scCanvas = document.getElementById("chart-ramadan-scale");
+      if (scCanvas && scales.length) {
+        state.charts.ramadanScale = new Chart(scCanvas, {
+          type: "bar",
+          data: {
+            labels: scales.map((r) => `${r.skala} (${r.opz_count} OPZ)`),
+            datasets: [
+              { label: "Penghimpunan", data: scales.map((r) => Number((r.penghimpunan_rp / 1e9).toFixed(2))), backgroundColor: "#064e3b", borderRadius: 6 },
+              { label: "Penyaluran", data: scales.map((r) => Number((r.penyaluran_rp / 1e9).toFixed(2))), backgroundColor: "#10b981", borderRadius: 6 },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+              tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtIDR(ctx.parsed.y * 1e9, true)}` } },
+            },
+            scales: {
+              x: { grid: { display: false } },
+              y: { beginAtZero: true, ticks: { callback: (v) => `Rp ${fmtNum(v)} M` } },
+            },
+          },
+        });
+      }
+      const scNotes = document.getElementById("ram-scale-notes");
+      if (scNotes) {
+        scNotes.innerHTML = scales
+          .map(
+            (r) => `
+            <div class="rounded-xl bg-[#f4f7f6] p-3">
+              <div class="font-bold text-slate-900">${esc(r.skala)} (${fmtNum(r.opz_count)} OPZ)</div>
+              <div class="text-slate-600 mt-0.5">Himpun: <strong>${fmtIDR(r.penghimpunan_rp, true)}</strong></div>
+              <div class="text-slate-500">${fmtNum(r.jumlah_muzaki)} muzaki · ${fmtNum(r.jumlah_pm)} PM</div>
+            </div>`
+          )
+          .join("");
+      }
+
+      renderRamadanTable();
+
+      const progs = ram.programs_1447 || [];
+      const progSum = document.getElementById("ram-prog-summary");
+      if (progSum) {
+        progSum.textContent = `Lihat katalog program unggulan OPZ di Ramadan 1447 H (${fmtNum(progs.length)} program)`;
+      }
+      const progBody = document.getElementById("ram-prog-table-body");
+      if (progBody) {
+        progBody.innerHTML = progs
+          .map(
+            (p) => `
+            <tr class="hover:bg-slate-50 align-top">
+              <td class="py-2 px-3">${_renderOrgCellHtml(p)}</td>
+              <td class="py-2 px-3 font-semibold text-slate-900">${esc(p.program_name)}</td>
+              <td class="py-2 px-3 text-right font-semibold text-emerald-900 whitespace-nowrap">${p.target_penyaluran_rp ? fmtIDR(p.target_penyaluran_rp, true) : "-"}</td>
+              <td class="py-2 px-3 text-right text-slate-700 whitespace-nowrap">${p.target_pm ? fmtNum(p.target_pm) : "-"}</td>
+              <td class="py-2 px-3 text-[11px] text-slate-500 max-w-md">${esc(p.deskripsi || "-")}</td>
+            </tr>`
+          )
+          .join("");
+      }
+    }
+
+    async function ensureKurbanLoaded() {
+      if (!state.kurban) {
+        state.kurban = await apiGet("/api/kurban");
+      }
+      renderKurbanTab();
+    }
+
+    function renderKurbanTable() {
+      const kur = state.kurban;
+      if (!kur) return;
+      const q = (document.getElementById("kur-search")?.value || "").trim().toLowerCase();
+      const sk = document.getElementById("kur-skala")?.value || "";
+      const sort = document.getElementById("kur-sort")?.value || "himp_desc";
+
+      let rows = (kur.leaderboard || []).filter((r) => {
+        if (sk && r.skala !== sk) return false;
+        if (q && !String(r.org_name || "").toLowerCase().includes(q)) return false;
+        return true;
+      });
+      rows = [...rows].sort((a, b) => {
+        if (sort === "pk_desc") return (b.jumlah_pekurban || 0) - (a.jumlah_pekurban || 0);
+        if (sort === "pm_desc") return (b.jumlah_pm || 0) - (a.jumlah_pm || 0);
+        if (sort === "hewan_desc") return (b.total_hewan || 0) - (a.total_hewan || 0);
+        if (sort === "yoy_desc") return (b.yoy_pct ?? -9999) - (a.yoy_pct ?? -9999);
+        return (b.penghimpunan_rp || 0) - (a.penghimpunan_rp || 0);
+      });
+
+      const sumEl = document.getElementById("kur-table-summary");
+      if (sumEl) {
+        const totH = rows.reduce((acc, r) => acc + (r.penghimpunan_rp || 0), 0);
+        sumEl.textContent = `${fmtNum(rows.length)} OPZ · Total himpunan terfilter ${fmtIDR(totH, true)}`;
+      }
+      const tbody = document.getElementById("kur-table-body");
+      if (!tbody) return;
+      tbody.innerHTML = rows
+        .map(
+          (r, idx) => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2 px-3 text-slate-400 font-semibold">${idx + 1}</td>
+            <td class="py-2 px-3">${_renderOrgCellHtml(r)}</td>
+            <td class="py-2 px-3 text-slate-600">${esc(r.skala || "-")}</td>
+            <td class="py-2 px-3 text-right font-bold text-emerald-900">${fmtIDR(r.penghimpunan_rp, true)}</td>
+            <td class="py-2 px-3 text-right">${_zgPctBadge(r.yoy_pct)}</td>
+            <td class="py-2 px-3 text-right text-slate-700">${fmtNum(r.jumlah_pekurban)}</td>
+            <td class="py-2 px-3 text-right text-slate-700">${fmtNum(r.ekor_domba_kambing)}</td>
+            <td class="py-2 px-3 text-right text-slate-700">${fmtNum(r.ekor_sapi_kerbau)}</td>
+            <td class="py-2 px-3 text-right text-slate-700">${fmtNum(r.jumlah_pm)}</td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    function renderKurbanTab() {
+      const kur = state.kurban;
+      if (!kur) return;
+      const lt = kur.latest || {};
+      const yoy = lt.same_entity_yoy || {};
+
+      document.getElementById("kur-kpi-himp").textContent = fmtIDR(lt.penghimpunan_rp, true);
+      document.getElementById("kur-kpi-himp-sub").textContent = `${fmtNum(lt.opz_count)} OPZ pelapor (${yoy.naik_count || 0} naik, ${yoy.turun_count || 0} turun vs 1446 H)`;
+      _renderDomainYoyBadge(document.getElementById("kur-kpi-yoy"), yoy.yoy_pct);
+
+      document.getElementById("kur-kpi-pk").textContent = fmtNum(lt.jumlah_pekurban);
+      document.getElementById("kur-kpi-pk-sub").textContent = `Rata-rata ${fmtIDR(lt.avg_per_pekurban)} per pekurban`;
+
+      document.getElementById("kur-kpi-pm").textContent = fmtNum(lt.jumlah_pm);
+      document.getElementById("kur-kpi-pm-sub").textContent = `Menjangkau ${fmtNum(lt.prov_coverage_count)} provinsi & ${fmtNum(lt.country_coverage_count)} negara`;
+
+      document.getElementById("kur-kpi-hewan").textContent = `${fmtNum(lt.total_hewan)} ekor`;
+      document.getElementById("kur-kpi-hewan-sub").textContent = `Domba/Kambing ${fmtNum(lt.ekor_domba_kambing)} · Sapi/Kerbau ${fmtNum(lt.ekor_sapi_kerbau)} · Unta ${fmtNum(lt.ekor_unta)}`;
+
+      _renderSeasonalTrendChart("kurbanTrend", "chart-kurban-trend", kur.yearly_trend, state.kurTrendMode, "#d97706");
+
+      const scales = kur.by_scale || [];
+      if (state.charts.kurbanScale) state.charts.kurbanScale.destroy();
+      const scCanvas = document.getElementById("chart-kurban-scale");
+      if (scCanvas && scales.length) {
+        state.charts.kurbanScale = new Chart(scCanvas, {
+          type: "bar",
+          data: {
+            labels: scales.map((r) => `${r.skala} (${r.opz_count} OPZ)`),
+            datasets: [
+              { label: "Penghimpunan Kurban", data: scales.map((r) => Number((r.penghimpunan_rp / 1e9).toFixed(2))), backgroundColor: "#064e3b", borderRadius: 6 },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (ctx) => fmtIDR(ctx.parsed.y * 1e9, true) } },
+            },
+            scales: {
+              x: { grid: { display: false } },
+              y: { beginAtZero: true, ticks: { callback: (v) => `Rp ${fmtNum(v)} M` } },
+            },
+          },
+        });
+      }
+      const scNotes = document.getElementById("kur-scale-notes");
+      if (scNotes) {
+        scNotes.innerHTML = scales
+          .map(
+            (r) => `
+            <div class="rounded-xl bg-[#f4f7f6] p-3">
+              <div class="font-bold text-slate-900">${esc(r.skala)} (${fmtNum(r.opz_count)} OPZ)</div>
+              <div class="text-slate-600 mt-0.5">Himpun: <strong>${fmtIDR(r.penghimpunan_rp, true)}</strong></div>
+              <div class="text-slate-500">${fmtNum(r.jumlah_pekurban)} pekurban · ${fmtNum(r.total_hewan)} ekor</div>
+            </div>`
+          )
+          .join("");
+      }
+
+      _renderGeoBarChart("kurbanProv", "chart-kurban-prov", kur.provinces, "provinsi", "#064e3b", "OPZ Menyalurkan di Provinsi Ini");
+      _renderGeoBarChart("kurbanCountry", "chart-kurban-country", kur.countries, "country", "#d97706", "OPZ Menyalurkan di Negara Ini");
+
+      const notesEl = document.getElementById("kur-notes-banner");
+      if (notesEl && kur.notes) {
+        notesEl.innerHTML = `<div class="font-bold uppercase text-[10px] tracking-wider text-amber-800">Catatan Metodologi Data Kurban</div>` +
+          kur.notes.map((n) => `<div>• ${esc(n)}</div>`).join("");
+      }
+
+      renderKurbanTable();
+    }
+
+    // Event Listeners Modul FOZ (Zakat Awards, Ramadan, Kurban)
+    document.querySelectorAll(".za-cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.awardsCatMode = btn.getAttribute("data-za-cat");
+        _bindPillGroup(".za-cat-btn", btn);
+        renderAwardsCategoryChart();
+      });
+    });
+    ["za-search", "za-filter-edition", "za-filter-track", "za-filter-category", "za-filter-status"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(id === "za-search" ? "input" : "change", renderAwardsCatalogTable);
+    });
+
+    document.querySelectorAll(".ram-trend-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.ramTrendMode = btn.getAttribute("data-ram-trend");
+        _bindPillGroup(".ram-trend-btn", btn);
+        _renderSeasonalTrendChart("ramadanTrend", "chart-ramadan-trend", state.ramadan?.yearly_trend, state.ramTrendMode, "#059669");
+      });
+    });
+    document.querySelectorAll(".ram-geo-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.ramGeoMode = btn.getAttribute("data-ram-geo");
+        _bindPillGroup(".ram-geo-btn", btn);
+        renderRamadanGeoChart();
+      });
+    });
+    ["ram-search", "ram-skala", "ram-sort"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(id === "ram-search" ? "input" : "change", renderRamadanTable);
+    });
+
+    document.querySelectorAll(".kur-trend-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.kurTrendMode = btn.getAttribute("data-kur-trend");
+        _bindPillGroup(".kur-trend-btn", btn);
+        _renderSeasonalTrendChart("kurbanTrend", "chart-kurban-trend", state.kurban?.yearly_trend, state.kurTrendMode, "#d97706");
+      });
+    });
+    ["kur-search", "kur-skala", "kur-sort"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(id === "kur-search" ? "input" : "change", renderKurbanTable);
     });
 
     // Bootstrap
