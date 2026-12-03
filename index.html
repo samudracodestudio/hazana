@@ -5043,9 +5043,16 @@
             <td class="py-2.5 px-3 text-center whitespace-nowrap">${_awardTierBadgeHtml(e)}</td>
             <td class="py-2.5 px-3 text-right whitespace-nowrap">
               ${
-                e.profile_url
-                  ? `<a href="${esc(e.profile_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-semibold text-[11px]">Buka &rarr;</a>`
-                  : `<span class="text-slate-300">-</span>`
+                (() => {
+                  const btns = [];
+                  if (e.description_url) {
+                    btns.push(`<a href="${esc(e.description_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold text-[11px]">Deskripsi</a>`);
+                  }
+                  if (e.profile_url && e.profile_url !== e.description_url) {
+                    btns.push(`<a href="${esc(e.profile_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-semibold text-[11px]">Profil &rarr;</a>`);
+                  }
+                  return btns.length ? `<div class="inline-flex items-center gap-1">${btns.join("")}</div>` : `<span class="text-slate-300">-</span>`;
+                })()
               }
             </td>
           </tr>`
