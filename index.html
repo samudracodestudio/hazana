@@ -1188,8 +1188,11 @@
           </div>
         </div>
 
-        <div class="hz-card p-2.5">
+        <div class="hz-card p-2.5 relative">
           <div id="leaflet-map" class="w-full h-[560px] rounded-2xl"></div>
+          <button id="map-reset-btn" type="button" class="absolute top-5 right-5 z-[400] px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-white text-[11px] font-semibold text-slate-700 shadow-sm border border-slate-200/70 cursor-pointer transition">
+            Reset Peta
+          </button>
         </div>
       </div>
     </section>
@@ -3260,9 +3263,12 @@
         .join("");
     }
 
+    const ID_MAP_BOUNDS = [[-11.2, 94.8], [6.2, 141.2]];
+
     async function initOrRefreshMap() {
       if (!state.mapInstance) {
-        state.mapInstance = L.map("leaflet-map").setView([-2.4, 117.5], 5);
+        state.mapInstance = L.map("leaflet-map");
+        state.mapInstance.fitBounds(ID_MAP_BOUNDS, { padding: [16, 16] });
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           attribution: "&copy; OpenStreetMap contributors",
           maxZoom: 18,
@@ -4103,6 +4109,15 @@
     // Map Listeners
     ["map-skala", "map-provinsi", "map-show-branches"].forEach((id) => {
       document.getElementById(id).addEventListener("change", loadMapPoints);
+    });
+    document.getElementById("map-reset-btn").addEventListener("click", async () => {
+      document.getElementById("map-skala").value = "";
+      document.getElementById("map-provinsi").value = "";
+      document.getElementById("map-show-branches").checked = true;
+      await loadMapPoints();
+      if (state.mapInstance) {
+        state.mapInstance.fitBounds(ID_MAP_BOUNDS, { padding: [16, 16] });
+      }
     });
 
     // Documents Listeners
