@@ -1332,7 +1332,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-bold tracking-tight text-slate-900">Hall of Fame: Top 15 OPZ Peraih Zakat Awards (2021–2025)</h2>
-            <p class="text-[13px] text-slate-500">Diurutkan berdasarkan total penghargaan lintas edisi dan bobot predikat (klik nama OPZ untuk melihat profil)</p>
+            <p class="text-[13px] text-slate-500">Diurutkan berdasarkan total penghargaan dan bobot jenjang setara (Tingkat 1: Platinum 2025 / Gold 2024; Tingkat 2: Gold 2025 / Silver 2024; Tingkat 3: Bronze 2024)</p>
           </div>
           <span class="text-[11px] text-slate-500 font-medium">Rekap resmi FOZ (ZIW 2021, ZA 2022, ZA 2024, ZA 2025)</span>
         </div>
@@ -1354,11 +1354,14 @@
               <option value="">Semua Status</option>
               <option value="winners">Hanya Pemenang</option>
               <option value="showcase">Finalis / Showcase</option>
-              <option value="Platinum">Platinum</option>
-              <option value="Gold">Gold</option>
-              <option value="Silver">Silver</option>
-              <option value="Bronze">Bronze</option>
-              <option value="Awardee">Awardee</option>
+              <option value="level_1">Tingkat 1 (Platinum &#39;25 / Gold &#39;24)</option>
+              <option value="level_2">Tingkat 2 (Gold &#39;25 / Silver &#39;24)</option>
+              <option value="level_3">Tingkat 3 (Bronze &#39;24)</option>
+              <option value="Platinum">Platinum (2025)</option>
+              <option value="Gold">Gold (2024 &amp; 2025)</option>
+              <option value="Silver">Silver (2024)</option>
+              <option value="Bronze">Bronze (2024)</option>
+              <option value="Awardee">Awardee (2021–2022)</option>
             </select>
           </div>
         </div>
@@ -4818,8 +4821,7 @@
         Awardee: "bg-emerald-100 text-emerald-800",
       };
       const cls = clsMap[tier] || "bg-emerald-100 text-emerald-800";
-      const scoreTxt = row.score ? ` · ${fmtDec(row.score, 2, 2)}` : "";
-      return `<span class="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold ${cls}">${esc(tier)}${scoreTxt}</span>`;
+      return `<span class="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold ${cls}">${esc(tier)}</span>`;
     }
 
     function _renderSeasonalTrendChart(chartKey, canvasId, trendRows, mode, barColor) {
@@ -4972,6 +4974,9 @@
         if (cat && e.category !== cat) return false;
         if (st === "winners" && !e.is_winner) return false;
         if (st === "showcase" && !e.is_showcase) return false;
+        if (st === "level_1" && e.tier_level !== 1) return false;
+        if (st === "level_2" && e.tier_level !== 2) return false;
+        if (st === "level_3" && e.tier_level !== 3) return false;
         if (["Platinum", "Gold", "Silver", "Bronze", "Awardee"].includes(st) && e.award_tier !== st) return false;
         if (q) {
           const hay = `${e.program_name} ${e.org_name} ${e.category} ${e.track} ${e.summary || ""}`.toLowerCase();
@@ -5003,8 +5008,17 @@
             </td>
             <td class="py-2.5 px-3 max-w-md">
               <div class="font-semibold text-slate-900 leading-snug">${esc(e.program_name)}</div>
-              ${e.summary ? `<div class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">${esc(e.summary)}</div>` : ""}
-              ${e.sdgs ? `<div class="text-[10px] text-emerald-700 mt-0.5 truncate" title="${esc(e.sdgs)}">${esc(e.sdgs)}</div>` : ""}
+              ${
+                e.summary || e.sdgs
+                  ? `<details class="mt-1">
+                      <summary class="text-[11px] font-medium text-emerald-700 hover:underline cursor-pointer select-none list-none">Lihat ringkasan</summary>
+                      <div class="mt-1 space-y-0.5">
+                        ${e.summary ? `<div class="text-[11px] text-slate-600 leading-relaxed">${esc(e.summary)}</div>` : ""}
+                        ${e.sdgs ? `<div class="text-[10px] text-emerald-700">${esc(e.sdgs)}</div>` : ""}
+                      </div>
+                    </details>`
+                  : ""
+              }
             </td>
             <td class="py-2.5 px-3">
               ${_renderOrgCellHtml(e)}
@@ -5028,12 +5042,12 @@
       const za = state.awards;
       if (!za) return;
       const s = za.summary || {};
-      const tc = s.tier_counts || {};
+      const lc = s.level_counts || {};
 
       document.getElementById("za-kpi-total").textContent = fmtNum(s.total_entries);
       document.getElementById("za-kpi-total-sub").textContent = `${fmtNum(s.linked_entries)} dari ${fmtNum(s.total_entries)} portofolio tertaut ke direktori OPZ`;
       document.getElementById("za-kpi-winners").textContent = fmtNum(s.total_winners);
-      document.getElementById("za-kpi-winners-sub").textContent = `Platinum ${fmtNum(tc.Platinum)} · Gold ${fmtNum(tc.Gold)} · Silver ${fmtNum(tc.Silver)} · Awardee/Bronze ${fmtNum((tc.Awardee || 0) + (tc.Bronze || 0))}`;
+      document.getElementById("za-kpi-winners-sub").textContent = `T1: ${fmtNum(lc.tier1)} (Plat '25/Gold '24) · T2: ${fmtNum(lc.tier2)} · T3: ${fmtNum(lc.tier3)} · Awardee: ${fmtNum(lc.awardee)}`;
       document.getElementById("za-kpi-orgs").textContent = `${fmtNum(s.unique_orgs)} OPZ`;
       document.getElementById("za-kpi-orgs-sub").textContent = `${fmtNum(s.unique_winner_orgs)} OPZ pernah meraih penghargaan`;
       document.getElementById("za-kpi-editions").textContent = `${fmtNum(s.editions_count)} Edisi`;
@@ -5090,7 +5104,7 @@
               </div>
               <div class="text-right shrink-0">
                 <div class="text-xs font-extrabold text-amber-800">${fmtNum(o.total_winners)} Juara</div>
-                <div class="text-[10px] text-slate-500">${o.platinum ? `P:${o.platinum} ` : ""}${o.gold ? `G:${o.gold} ` : ""}${o.silver ? `S:${o.silver} ` : ""}${o.awardee + o.bronze ? `Lain:${o.awardee + o.bronze}` : ""}</div>
+                <div class="text-[10px] text-slate-500">${o.tier1 ? `T1:${o.tier1} ` : ""}${o.tier2 ? `T2:${o.tier2} ` : ""}${o.tier3 ? `T3:${o.tier3} ` : ""}${o.awardee ? `Awd:${o.awardee}` : ""}</div>
               </div>
             </div>`
           )
