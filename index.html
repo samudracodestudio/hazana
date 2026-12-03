@@ -4986,23 +4986,109 @@
       });
     }
 
+    function syncAwardsFilterOptions() {
+      const entries = state.awards?.entries || [];
+      const edEl = document.getElementById("za-filter-edition");
+      const trkEl = document.getElementById("za-filter-track");
+      const catEl = document.getElementById("za-filter-category");
+      const stEl = document.getElementById("za-filter-status");
+      if (!edEl || !trkEl || !catEl || !stEl) return;
+
+      const _setSelectOpts = (el, items, defaultLabel) => {
+        const prev = el.value;
+        el.innerHTML = "";
+        const defOpt = document.createElement("option");
+        defOpt.value = "";
+        defOpt.textContent = defaultLabel;
+        el.appendChild(defOpt);
+        const validVals = new Set([""]);
+        (items || []).forEach((item) => {
+          const val = typeof item === "object" ? String(item.value) : String(item);
+          const lbl = typeof item === "object" ? String(item.label) : String(item);
+          const opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = lbl;
+          el.appendChild(opt);
+          validVals.add(val);
+        });
+        el.value = validVals.has(prev) ? prev : "";
+        return el.value;
+      };
+
+      const _sortedUnique = (arr, getter) => {
+        const counts = new Map();
+        arr.forEach((row) => {
+          const v = getter(row);
+          if (v !== null && v !== undefined && String(v).trim() !== "") {
+            const key = String(v);
+            counts.set(key, (counts.get(key) || 0) + 1);
+          }
+        });
+        return Array.from(counts.entries())
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "id"))
+          .map(([k]) => k);
+      };
+
+      const ed = edEl.value || "";
+      const afterEd = ed ? entries.filter((e) => String(e.edition_year) === ed) : entries;
+
+      const trk = _setSelectOpts(trkEl, _sortedUnique(afterEd, (e) => e.track), "Semua Track");
+      const afterTrk = trk ? afterEd.filter((e) => e.track === trk) : afterEd;
+
+      const cat = _setSelectOpts(catEl, _sortedUnique(afterTrk, (e) => e.category), "Semua Kategori");
+      const afterCat = cat ? afterTrk.filter((e) => e.category === cat) : afterTrk;
+
+      const hasWinners = afterCat.some((e) => e.is_winner === 1);
+      const hasNonWinners = afterCat.some((e) => !e.is_winner);
+      const hasShowcase = afterCat.some((e) => e.is_showcase === 1);
+      const showcaseDiffers = hasShowcase && afterCat.some((e) => Boolean(e.is_showcase) !== Boolean(e.is_winner));
+      const tiers = new Set(afterCat.map((e) => e.award_tier).filter(Boolean));
+      const levels = new Set(afterCat.map((e) => e.tier_level).filter((x) => x != null));
+
+      const statusOpts = [];
+      if (hasWinners && hasNonWinners && (tiers.size > 1 || !ed)) {
+        statusOpts.push({ value: "winners", label: "Hanya Pemenang" });
+      }
+      if (showcaseDiffers) {
+        statusOpts.push({ value: "showcase", label: "Finalis / Showcase" });
+      }
+      if (!ed) {
+        if (levels.has(1)) statusOpts.push({ value: "level_1", label: "Tingkat 1 (Platinum '25 / Gold '24)" });
+        if (levels.has(2)) statusOpts.push({ value: "level_2", label: "Tingkat 2 (Gold '25 / Silver '24)" });
+        if (levels.has(3)) statusOpts.push({ value: "level_3", label: "Tingkat 3 (Bronze '24)" });
+        const allTierLabels = [
+          ["Platinum", "Platinum (2025)"],
+          ["Gold", "Gold (2024 & 2025)"],
+          ["Silver", "Silver (2024)"],
+          ["Bronze", "Bronze (2024)"],
+          ["Awardee", "Awardee (2021–2022)"],
+        ];
+        allTierLabels.forEach(([val, label]) => {
+          if (tiers.has(val)) statusOpts.push({ value: val, label });
+        });
+      } else {
+        ["Platinum", "Gold", "Silver", "Bronze", "Awardee"].forEach((val) => {
+          if (tiers.has(val)) statusOpts.push({ value: val, label: val });
+        });
+      }
+
+      _setSelectOpts(stEl, statusOpts, "Semua Status");
+    }
+
     async function ensureAwardsLoaded() {
       if (!state.awards) {
         state.awards = await apiGet("/api/zakat-awards");
         const f = state.awards.filters || {};
-        const addOpts = (id, vals) => {
-          const el = document.getElementById(id);
-          if (!el || el.options.length > 1) return;
-          (vals || []).forEach((v) => {
+        const edEl = document.getElementById("za-filter-edition");
+        if (edEl && edEl.options.length <= 1) {
+          (f.editions || []).forEach((v) => {
             const opt = document.createElement("option");
             opt.value = String(v);
             opt.textContent = String(v);
-            el.appendChild(opt);
+            edEl.appendChild(opt);
           });
-        };
-        addOpts("za-filter-edition", f.editions);
-        addOpts("za-filter-track", f.tracks);
-        addOpts("za-filter-category", f.categories);
+        }
+        syncAwardsFilterOptions();
       }
       renderAwardsTab();
     }
@@ -5527,10 +5613,19 @@
         renderAwardsCategoryChart();
       });
     });
-    ["za-search", "za-filter-edition", "za-filter-track", "za-filter-category", "za-filter-status"].forEach((id) => {
+    ["za-filter-edition", "za-filter-track", "za-filter-category"].forEach((id) => {
       const el = document.getElementById(id);
-      if (el) el.addEventListener(id === "za-search" ? "input" : "change", renderAwardsCatalogTable);
+      if (el) {
+        el.addEventListener("change", () => {
+          syncAwardsFilterOptions();
+          renderAwardsCatalogTable();
+        });
+      }
     });
+    const zaStatusEl = document.getElementById("za-filter-status");
+    if (zaStatusEl) zaStatusEl.addEventListener("change", renderAwardsCatalogTable);
+    const zaSearchEl = document.getElementById("za-search");
+    if (zaSearchEl) zaSearchEl.addEventListener("input", renderAwardsCatalogTable);
 
     document.querySelectorAll(".ram-trend-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
