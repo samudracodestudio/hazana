@@ -1230,6 +1230,7 @@
       const comp = kd.obs_composition || {};
       const conc = kd.concentration || {};
       const gr = kd.grassroots || {};
+      const avgDropPct = se.avg_on_bs_per_pelapor_2024 ? ((se.avg_on_bs_per_pelapor_2025 - se.avg_on_bs_per_pelapor_2024) / se.avg_on_bs_per_pelapor_2024) * 100 : 0;
 
       kdState.slides = [
         {
@@ -1243,14 +1244,14 @@
           source: "LPZN Akhir Tahun 2025 (Tabel 2.2)",
         },
         {
-          tag: "ALARM ORGANIK",
+          tag: "EFEK PENCATATAN",
           badgeCls: "bg-rose-100 text-rose-800",
           borderCls: "bg-rose-50/70",
           numCls: "text-rose-800",
           headline: fmtPct(se.same_entity_yoy_pct, 2, true),
-          title: `${fmtNum(se.same_entity_n)} OPZ SAMA JUSTRU TURUN`,
-          body: `Jika hanya mengadu <strong>${fmtNum(se.same_entity_n)} OPZ yang sama</strong> (2024 vs 2025), penghimpunan menyusut (<strong>${fmtNum(se.same_entity_shrank)}</strong> turun vs <strong>${fmtNum(se.same_entity_grew)}</strong> naik) dan rata-rata per pelapor turun <strong>${fmtIDR(se.avg_on_bs_per_pelapor_2024, true)} → ${fmtIDR(se.avg_on_bs_per_pelapor_2025, true)}</strong>. Agregat hanya tertolong <strong>${fmtNum(se.new_reporters_n)} pelapor baru</strong> (+${fmtIDR(se.new_reporters_sum, true)}).`,
-          source: "Olah Per-OPZ LPZN 2024–2025",
+          title: "BUKAN TUMBUH, YANG DICATAT MAKIN BANYAK",
+          body: `Penghimpunan On-BS 2025 tampak naik tipis (${fmtPct(obs.on_bs_yoy_25_pct, 2, true)}) karena jumlah OPZ yang tercatat melapor bertambah dari <strong>${fmtNum(se.pelapor_2024)} ke ${fmtNum(se.pelapor_2025)} lembaga</strong> (termasuk <strong>${fmtNum(se.new_reporters_n)} pelapor baru</strong> senilai +${fmtIDR(se.new_reporters_sum, true)}). Padahal pada <strong>${fmtNum(se.same_entity_n)} OPZ yang sama</strong>, himpunannya justru turun <strong>${fmtPct(se.same_entity_yoy_pct, 2, true)}</strong> dan rata-rata per pelapor menyusut <strong>${fmtIDR(se.avg_on_bs_per_pelapor_2024, true)} → ${fmtIDR(se.avg_on_bs_per_pelapor_2025, true)}</strong> (${fmtPct(avgDropPct, 1, true)}).`,
+          source: "LPZN 2024–2025 (Tabel 1.1 & Olah Per-OPZ)",
         },
         {
           tag: "KALAH DARI EMAS",
