@@ -1454,6 +1454,20 @@
         </div>
       </div>
 
+      <div class="hz-card p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold tracking-tight text-slate-900">Peta Sebaran Penyaluran Ramadan 1447 H (38 Provinsi)</h2>
+            <p class="text-[13px] text-slate-500 leading-relaxed">Jumlah OPZ pelapor yang menyalurkan program Ramadan di setiap provinsi · Klik provinsi untuk melihat daftar lembaga</p>
+          </div>
+        </div>
+        <div class="relative rounded-2xl overflow-hidden bg-[#f4f7f6] border border-slate-200/60">
+          <div id="map-choropleth-ramadan" class="hz-choro-map w-full h-[300px] sm:h-[360px]"></div>
+          <button type="button" data-reset-choro="ramadan" class="absolute top-3 right-3 z-[400] px-3 py-1 rounded-full bg-white/95 hover:bg-white text-[11px] font-semibold text-slate-700 shadow-xs cursor-pointer transition">Reset Peta</button>
+          <div id="legend-choropleth-ramadan" class="absolute bottom-3 left-3 z-[400] rounded-xl bg-white/95 px-3 py-2 text-[10px] text-slate-700 shadow-xs pointer-events-none"></div>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="hz-card p-6 space-y-4">
           <div class="flex flex-wrap items-start justify-between gap-3">
@@ -1619,6 +1633,18 @@
             <canvas id="chart-kurban-scale"></canvas>
           </div>
           <div id="kur-scale-notes" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px]"></div>
+        </div>
+      </div>
+
+      <div class="hz-card p-6 space-y-4">
+        <div>
+          <h2 class="text-base font-bold tracking-tight text-slate-900">Peta Sebaran Penyaluran Kurban 1447 H (38 Provinsi)</h2>
+          <p class="text-[13px] text-slate-500 leading-relaxed">Jumlah OPZ pelapor yang menyalurkan hewan kurban di setiap provinsi · Klik provinsi untuk melihat daftar lembaga</p>
+        </div>
+        <div class="relative rounded-2xl overflow-hidden bg-[#f4f7f6] border border-slate-200/60">
+          <div id="map-choropleth-kurban" class="hz-choro-map w-full h-[300px] sm:h-[360px]"></div>
+          <button type="button" data-reset-choro="kurban" class="absolute top-3 right-3 z-[400] px-3 py-1 rounded-full bg-white/95 hover:bg-white text-[11px] font-semibold text-slate-700 shadow-xs cursor-pointer transition">Reset Peta</button>
+          <div id="legend-choropleth-kurban" class="absolute bottom-3 left-3 z-[400] rounded-xl bg-white/95 px-3 py-2 text-[10px] text-slate-700 shadow-xs pointer-events-none"></div>
         </div>
       </div>
 
@@ -4172,7 +4198,7 @@
       return state.indonesiaGeoJson;
     }
 
-    async function renderProvinceChoropleth({ key, containerId, legendId, rows, valueKey, palette, unitLabel, tooltipBuilder }) {
+    async function renderProvinceChoropleth({ key, containerId, legendId, rows, valueKey, palette, unitLabel, tooltipBuilder, popupBuilder }) {
       const container = document.getElementById(containerId);
       if (!container || !window.L) return;
       const gj = await ensureIndonesiaGeoJson();
@@ -4233,6 +4259,9 @@
             direction: "auto",
             className: "hz-choro-tooltip",
           });
+          if (popupBuilder) {
+            layer.bindPopup(popupBuilder(provTitle, rec), { maxWidth: 320 });
+          }
           layer.on({
             mouseover: (e) => {
               e.target.setStyle({ weight: 2, color: "#0f172a", fillOpacity: 1 });
@@ -4918,6 +4947,45 @@
       });
     }
 
+    function _buildSeasonalProvPopup(provTitle, rec, label) {
+      if (!rec || !rec.opz_count) {
+        return `<div style="min-width:180px"><strong>${esc(provTitle)}</strong><div style="color:#64748b;margin-top:4px;font-size:11px">Belum ada OPZ pelapor pada ${esc(label)}.</div></div>`;
+      }
+      const names = rec.opz_names || [];
+      const listHtml = names.length
+        ? names.map((nm) => `<div>• ${esc(nm)}</div>`).join("")
+        : `<div style="color:#64748b">Daftar lembaga tidak tersedia</div>`;
+      return `
+        <div style="min-width:210px;font-family:inherit">
+          <div style="font-weight:700;font-size:13px;color:#0f172a">${esc(provTitle)}</div>
+          <div style="font-size:11px;color:#047857;font-weight:600;margin-top:2px">${fmtNum(rec.opz_count)} OPZ penyalur (${esc(label)})</div>
+          <hr style="margin:6px 0;border-color:#e2e8f0" />
+          <div style="max-height:160px;overflow-y:auto;font-size:11px;line-height:1.45;color:#334155">${listHtml}</div>
+        </div>`;
+    }
+
+    function _renderSeasonalChoropleth(key, containerId, legendId, provRows, label, palette) {
+      renderProvinceChoropleth({
+        key,
+        containerId,
+        legendId,
+        rows: provRows || [],
+        valueKey: "opz_count",
+        palette,
+        unitLabel: `OPZ Penyalur ${label}`,
+        tooltipBuilder: (provTitle, r) => {
+          if (!r || !r.opz_count) {
+            return `<div><strong>${esc(provTitle)}</strong></div><div class="text-slate-300">Belum ada pelapor</div>`;
+          }
+          return `
+            <div class="font-bold text-white mb-0.5">${esc(provTitle)}</div>
+            <div>OPZ Penyalur: <strong>${fmtNum(r.opz_count)} lembaga</strong></div>
+            <div class="text-slate-300 text-[10px]">Klik provinsi untuk daftar lembaga</div>`;
+        },
+        popupBuilder: (provTitle, r) => _buildSeasonalProvPopup(provTitle, r, label),
+      });
+    }
+
     async function ensureAwardsLoaded() {
       if (!state.awards) {
         state.awards = await apiGet("/api/zakat-awards");
@@ -5257,6 +5325,8 @@
 
       renderRamadanGeoChart();
 
+      _renderSeasonalChoropleth("ramadan", "map-choropleth-ramadan", "legend-choropleth-ramadan", ram.provinces, "Ramadan 1447 H", ["#d1fae5", "#6ee7b7", "#10b981", "#047857", "#064e3b"]);
+
       const scales = ram.by_scale || [];
       if (state.charts.ramadanScale) state.charts.ramadanScale.destroy();
       const scCanvas = document.getElementById("chart-ramadan-scale");
@@ -5438,6 +5508,7 @@
 
       _renderGeoBarChart("kurbanProv", "chart-kurban-prov", kur.provinces, "provinsi", "#064e3b", "OPZ Menyalurkan di Provinsi Ini");
       _renderGeoBarChart("kurbanCountry", "chart-kurban-country", kur.countries, "country", "#d97706", "OPZ Menyalurkan di Negara Ini");
+      _renderSeasonalChoropleth("kurban", "map-choropleth-kurban", "legend-choropleth-kurban", kur.provinces, "Kurban 1447 H", ["#fef3c7", "#fcd34d", "#f59e0b", "#d97706", "#92400e"]);
 
       const notesEl = document.getElementById("kur-notes-banner");
       if (notesEl && kur.notes) {
