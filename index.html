@@ -1120,7 +1120,7 @@
           badgeCls: "bg-slate-200 text-slate-800",
           borderCls: "border-slate-200 bg-slate-50/80",
           numCls: "text-slate-900",
-          headline: "Hingga 83%",
+          headline: fmtPct(comp.kurban_2023_pct, 1, false),
           title: "DANA KURBAN MASYARAKAT",
           body: `Di rincian LPZN 2022–2024, dana <em>Off-Balance Sheet</em> ternyata didominasi taksiran <strong>Kurban</strong> (<strong>${fmtDec(comp.kurban_2022_pct, 1, 1)}%</strong> di 2022 · puncak <strong>${fmtDec(comp.kurban_2023_pct, 1, 1)}%</strong> di 2023 · <strong>${fmtDec(comp.kurban_2024_pct, 1, 1)}%</strong> di 2024), sedangkan <strong>Zakat Maal cuma ${esc(comp.zakat_maal_pct_range)}</strong> (${esc(comp.zakat_maal_rp_range)}). Di LPZN 2025, rinciannya belum lagi dibuka.`,
           source: "Lampiran LPZN 2022–2023 & LPZN 2024",
