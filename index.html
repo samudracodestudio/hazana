@@ -171,7 +171,7 @@
               <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider">Rubrik Analisis</span>
               <h2 class="text-base font-extrabold text-slate-900">Kata Data</h2>
             </div>
-            <p class="text-xs text-slate-500 mt-0.5">Fakta kunci hasil olah data primer LPZN BAZNAS (2018–2025), SIMZAT Kemenag, Laporan Audit OPZ, dan Emas Antam</p>
+            <p class="text-xs text-slate-500 mt-0.5">Di balik angka triliunan zakat nasional — 6 temuan jujur dari olah data primer LPZN BAZNAS (2018–2025), SIMZAT Kemenag &amp; Emas Antam</p>
           </div>
           <span class="text-[11px] font-medium text-slate-400">6 Temuan Utama Ekosistem Zakat</span>
         </div>
@@ -1033,63 +1033,63 @@
 
       const cards = [
         {
-          tag: "Off-Balance Sheet",
+          tag: "ILUSI PERTUMBUHAN?",
           badgeCls: "bg-amber-100 text-amber-800",
           borderCls: "border-amber-200 bg-amber-50/40",
           numCls: "text-amber-900",
-          headline: fmtPct(obs.off_bs_pct_2025, 2, false),
-          title: "Porsi Off-Balance Sheet di LPZN 2025",
-          body: `Dana di luar neraca mencapai <strong>${fmtIDR(obs.off_bs_2025, true)}</strong> dari Grand Total <strong>${fmtIDR(obs.grand_2025, true)}</strong>, dan menyumbang <strong>${fmtPct(obs.off_bs_growth_share_24_25_pct, 1, false)}</strong> kenaikan 2024→2025, sementara On-BS OPZ hanya tumbuh <strong>${fmtPct(obs.on_bs_yoy_25_pct, 2, true)}</strong>.`,
+          headline: fmtPct(obs.off_bs_growth_share_24_25_pct, 1, false),
+          title: "BUKAN MASUK KAS OPZ",
+          body: `Dari kenaikan Grand Total 2025 sebesar +Rp 3,89 T (+9,54%), <strong>${fmtPct(obs.off_bs_growth_share_24_25_pct, 1, false)}</strong> berasal dari <em>Off-Balance Sheet</em> (porsi total <strong>${fmtPct(obs.off_bs_pct_2025, 2, false)}</strong> / ${fmtIDR(obs.off_bs_2025, true)}). Kas resmi OPZ (On-BS) hanya naik tipis <strong>${fmtPct(obs.on_bs_yoy_25_pct, 2, true)}</strong>.`,
           source: "LPZN Akhir Tahun 2025 (Tabel 2.2)",
         },
         {
-          tag: "Pertumbuhan Organik",
+          tag: "ALARM ORGANIK",
           badgeCls: "bg-rose-100 text-rose-800",
           borderCls: "border-rose-200 bg-rose-50/35",
           numCls: "text-rose-800",
           headline: fmtPct(se.same_entity_yoy_pct, 2, true),
-          title: `Same-Entity Growth pada ${fmtNum(se.same_entity_n)} OPZ Sama`,
-          body: `Pada ${fmtNum(se.same_entity_n)} OPZ yang melapor di 2024 &amp; 2025, penghimpunan turun (<strong>${fmtNum(se.same_entity_grew)}</strong> naik vs <strong>${fmtNum(se.same_entity_shrank)}</strong> turun) dan rata-rata per pelapor turun <strong>${fmtIDR(se.avg_on_bs_per_pelapor_2024, true)} → ${fmtIDR(se.avg_on_bs_per_pelapor_2025, true)}</strong>. Agregat terbantu ${fmtNum(se.new_reporters_n)} pelapor baru (<strong>+${fmtIDR(se.new_reporters_sum, true)}</strong>).`,
+          title: `${fmtNum(se.same_entity_n)} OPZ SAMA JUSTRU TURUN`,
+          body: `Jika hanya mengadu <strong>${fmtNum(se.same_entity_n)} OPZ yang sama</strong> (2024 vs 2025), penghimpunan menyusut (<strong>${fmtNum(se.same_entity_shrank)}</strong> turun vs <strong>${fmtNum(se.same_entity_grew)}</strong> naik) dan rata-rata per pelapor turun <strong>${fmtIDR(se.avg_on_bs_per_pelapor_2024, true)} → ${fmtIDR(se.avg_on_bs_per_pelapor_2025, true)}</strong>. Agregat hanya tertolong <strong>${fmtNum(se.new_reporters_n)} pelapor baru</strong> (+${fmtIDR(se.new_reporters_sum, true)}).`,
           source: "Olah Per-OPZ LPZN 2024–2025",
         },
         {
-          tag: "Nilai Riil Emas",
+          tag: "KALAH DARI EMAS",
           badgeCls: "bg-amber-100 text-amber-900",
           borderCls: "border-amber-200 bg-amber-50/35",
           numCls: "text-amber-800",
           headline: fmtPct(zg.zakat_real_gold_yoy_25_pct, 1, true),
-          title: "Daya Beli Riil Zakat Murni Setara Emas 2025",
-          body: `Zakat Murni (Maal + Fitrah) 2025 sebesar <strong>${fmtIDR(zg.zakat_2025, true)}</strong> hanya naik nominal <strong>${fmtPct(zg.zakat_nominal_yoy_25_pct, 2, true)}</strong>, namun harga emas Antam rata-rata melonjak <strong>${fmtPct(zg.gold_avg_yoy_25_pct, 1, true)}</strong>. Setara emasnya <strong>${fmtDec(zg.zakat_ton_2025, 2, 2)} ton</strong> — nyaris sama dengan 2018 (<strong>${fmtDec(zg.zakat_ton_2018, 2, 2)} ton</strong>).`,
+          title: "NILAI EMAS BALIK KE 2018",
+          body: `Nominal Zakat Murni 2025 memang tembus <strong>${fmtIDR(zg.zakat_2025, true)}</strong> (${fmtPct(zg.zakat_nominal_yoy_25_pct, 2, true)}), tapi harga emas Antam melesat <strong>${fmtPct(zg.gold_avg_yoy_25_pct, 1, true)}</strong>. Daya belinya setara <strong>${fmtDec(zg.zakat_ton_2025, 2, 2)} ton emas</strong> — nyaris kembali ke level 7 tahun lalu (<strong>${fmtDec(zg.zakat_ton_2018, 2, 2)} ton</strong> di 2018).`,
           source: "LPZN 2019–2025 & Logam Mulia Antam",
         },
         {
-          tag: "Isi Off-Balance Sheet",
+          tag: "ISI OFF-BALANCE",
           badgeCls: "bg-slate-200 text-slate-800",
           borderCls: "border-slate-200 bg-slate-50/70",
           numCls: "text-slate-900",
-          headline: esc(comp.kurban_pct_range || "58,2%–82,6%"),
-          title: "Dominasi Kurban di Dalam Off-Balance Sheet",
-          body: `Di rincian LPZN 2022–2024, mayoritas Off-BS adalah <strong>Kurban masyarakat</strong> (${fmtDec(comp.kurban_2022_pct, 1, 1)}% di 2022 · ${fmtDec(comp.kurban_2023_pct, 1, 1)}% di 2023 · ${fmtDec(comp.kurban_2024_pct, 1, 1)}% di 2024), sedangkan <strong>Zakat Maal</strong> hanya <strong>${esc(comp.zakat_maal_pct_range)}</strong> (${esc(comp.zakat_maal_rp_range)}). ${esc(comp.lpzn_2025_note)}.`,
+          headline: "Hingga 83%",
+          title: "DANA KURBAN MASYARAKAT",
+          body: `Di rincian LPZN 2022–2024, dana <em>Off-Balance Sheet</em> ternyata didominasi taksiran <strong>Kurban</strong> (<strong>${fmtDec(comp.kurban_2022_pct, 1, 1)}%</strong> di 2022 · puncak <strong>${fmtDec(comp.kurban_2023_pct, 1, 1)}%</strong> di 2023 · <strong>${fmtDec(comp.kurban_2024_pct, 1, 1)}%</strong> di 2024), sedangkan <strong>Zakat Maal cuma ${esc(comp.zakat_maal_pct_range)}</strong> (${esc(comp.zakat_maal_rp_range)}). Di LPZN 2025, rinciannya belum lagi dibuka.`,
           source: "Lampiran LPZN 2022–2023 & LPZN 2024",
         },
         {
-          tag: "Konsentrasi Ekosistem",
+          tag: "EFEK PARETO",
           badgeCls: "bg-emerald-100 text-emerald-800",
           borderCls: "border-emerald-200 bg-emerald-50/45",
           numCls: "text-[#064e3b]",
           headline: fmtPct(conc.laz_share_pct, 1, false),
-          title: `Porsi Penghimpunan On-BS oleh ${fmtNum(conc.laz_reporters)} LAZ`,
-          body: `Meski hanya <strong>${fmtPct(conc.laz_reporter_share_pct, 1, false)}</strong> dari ${fmtNum(conc.total_reporters)} pelapor LPZN 2025, LAZ menghimpun <strong>${fmtIDR(conc.laz_himp, true)}</strong> (vs BAZNAS ${fmtPct(conc.baznas_share_pct, 1, false)}). Top <strong>10 OPZ</strong> menguasai <strong>${fmtPct(conc.top10_opz_share_pct, 1, false)}</strong> dana dan Top 3 provinsi <strong>${fmtPct(conc.top3_prov_share_pct, 1, false)}</strong>.`,
+          title: `DIHIMPUN OLEH ${fmtDec(conc.laz_reporter_share_pct, 0, 0)}% LAZ`,
+          body: `Cuma <strong>${fmtNum(conc.laz_reporters)} LAZ</strong> dari ${fmtNum(conc.total_reporters)} pelapor LPZN 2025, namun menghimpun <strong>${fmtIDR(conc.laz_himp, true)} (${fmtPct(conc.laz_share_pct, 1, false)})</strong> On-BS (vs BAZNAS ${fmtPct(conc.baznas_share_pct, 1, false)}). Di puncak, <strong>10 OPZ terbesar</strong> saja pegang <strong>${fmtPct(conc.top10_opz_share_pct, 1, false)}</strong> dan <strong>3 provinsi teratas</strong> menguasai <strong>${fmtPct(conc.top3_prov_share_pct, 1, false)}</strong>.`,
           source: "Master Data LPZN 2025 (754 OPZ)",
         },
         {
-          tag: "Akar Rumput FOZ",
+          tag: "AKAR RUMPUT FOZ",
           badgeCls: "bg-sky-100 text-sky-800",
           borderCls: "border-sky-200 bg-sky-50/45",
           numCls: "text-sky-900",
           headline: fmtPct(gr.foz_kabkota_pct, 1, false),
-          title: `${fmtNum(gr.foz_kabkota)} dari ${fmtNum(gr.foz_total)} Anggota FOZ Berskala Kab/Kota`,
-          body: `Jejaring FOZ bertumpu pada basis daerah (<strong>${fmtNum(gr.foz_kabkota)}</strong> Kab/Kota, <strong>${fmtNum(gr.foz_provinsi)}</strong> Provinsi, <strong>${fmtNum(gr.foz_nasional)}</strong> Nasional), berdampingan dengan <strong>${fmtNum(gr.simzat_total)}</strong> LAZ berizin SIMZAT dan <strong>${fmtNum(gr.total_branches)}</strong> kantor perwakilan.`,
+          title: "ANGGOTA FOZ DI KAB/KOTA",
+          body: `Lebih dari separuh jejaring FOZ (<strong>${fmtNum(gr.foz_kabkota)} dari ${fmtNum(gr.foz_total)}</strong> anggota) adalah OPZ skala <strong>Kabupaten/Kota</strong>, menopang ekosistem bersama <strong>${fmtNum(gr.simzat_total)} LAZ berizin SIMZAT</strong> dan <strong>${fmtNum(gr.total_branches)} kantor perwakilan</strong> daerah.`,
           source: "Database FOZ & SIMZAT Kemenag 2026",
         },
       ];
@@ -1100,11 +1100,11 @@
           <div class="rounded-xl border ${c.borderCls} p-4 flex flex-col justify-between gap-2.5">
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${c.badgeCls}">${esc(c.tag)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${c.badgeCls}">${esc(c.tag)}</span>
               </div>
-              <div class="text-2xl font-extrabold tracking-tight ${c.numCls}">${c.headline}</div>
-              <div class="text-xs font-bold text-slate-900 leading-snug">${c.title}</div>
-              <p class="text-[11px] text-slate-600 leading-relaxed">${c.body}</p>
+              <div class="text-3xl font-black tracking-tight leading-none pt-1 ${c.numCls}">${c.headline}</div>
+              <div class="text-[12px] font-extrabold uppercase tracking-wide text-slate-900 leading-snug">${c.title}</div>
+              <p class="text-[11px] text-slate-600 leading-relaxed pt-0.5">${c.body}</p>
             </div>
             <div class="pt-2 border-t border-slate-200/70 text-[10px] text-slate-500 font-medium">
               Sumber: ${esc(c.source)}
