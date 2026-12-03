@@ -4321,7 +4321,7 @@
         valueKey: c25Key,
         palette: isMuz
           ? ["#d1fae5", "#6ee7b7", "#10b981", "#047857", "#064e3b"]
-          : ["#fef3c7", "#fcd34d", "#f59e0b", "#d97706", "#92400e"],
+          : ["#fecaca", "#f87171", "#ef4444", "#dc2626", "#991b1b"],
         unitLabel: isMuz ? "Muzaki 2025 (jiwa)" : "Mustahik 2025 (jiwa)",
         tooltipBuilder: (provTitle, r) => {
           if (!r || !r[c25Key]) {
@@ -5508,7 +5508,7 @@
 
       _renderGeoBarChart("kurbanProv", "chart-kurban-prov", kur.provinces, "provinsi", "#064e3b", "OPZ Menyalurkan di Provinsi Ini");
       _renderGeoBarChart("kurbanCountry", "chart-kurban-country", kur.countries, "country", "#d97706", "OPZ Menyalurkan di Negara Ini");
-      _renderSeasonalChoropleth("kurban", "map-choropleth-kurban", "legend-choropleth-kurban", kur.provinces, "Kurban 1447 H", ["#fef3c7", "#fcd34d", "#f59e0b", "#d97706", "#92400e"]);
+      _renderSeasonalChoropleth("kurban", "map-choropleth-kurban", "legend-choropleth-kurban", kur.provinces, "Kurban 1447 H", ["#fecaca", "#f87171", "#ef4444", "#dc2626", "#991b1b"]);
 
       const notesEl = document.getElementById("kur-notes-banner");
       if (notesEl && kur.notes) {
