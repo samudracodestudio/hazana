@@ -6,7 +6,7 @@
   <title>HAZANA 1.0 | Harmoni Zakat Nasional</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -21,9 +21,43 @@
       --slate-ink: #0f172a;
     }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f8fafc;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #eef2f1;
       color: #0f172a;
+    }
+    .hz-card {
+      background: #ffffff;
+      border: none;
+      border-radius: 22px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+    .hz-card-sm {
+      background: #ffffff;
+      border: none;
+      border-radius: 18px;
+      box-shadow: 0 3px 16px rgba(15, 23, 42, 0.04);
+    }
+    .hz-pill-track {
+      background: #f1f5f3;
+      border-radius: 9999px;
+      padding: 4px;
+    }
+    .hz-input {
+      background: #f3f6f5;
+      border: 1px solid transparent;
+      border-radius: 9999px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .hz-input:focus {
+      outline: none;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.25);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-btn {
+      border-radius: 9999px;
     }
     .tab-btn.active {
       background: linear-gradient(135deg, #064e3b, #059669);
@@ -31,7 +65,7 @@
       box-shadow: 0 4px 12px rgba(6, 78, 59, 0.22);
     }
     .leaflet-container {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       z-index: 1;
     }
     .drawer-backdrop {
@@ -45,7 +79,7 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur shadow-[0_2px_16px_rgba(15,23,42,0.04)]">
     <div class="bg-[#064e3b] text-emerald-100 text-xs py-1.5 px-4 sm:px-8 flex flex-wrap items-center justify-center gap-2">
       <div class="flex items-center gap-2 text-[11px]">
         <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -66,17 +100,17 @@
         </div>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
-        <button data-tab="overview" class="tab-btn active px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-700 transition cursor-pointer">
+      <nav class="flex flex-wrap items-center gap-1 hz-pill-track">
+        <button data-tab="overview" class="tab-btn active px-4 py-2 text-xs font-semibold text-slate-700 transition cursor-pointer">
           Ikhtisar Nasional
         </button>
-        <button data-tab="directory" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition cursor-pointer">
+        <button data-tab="directory" class="tab-btn px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-white/80 transition cursor-pointer">
           Direktori Semesta OPZ
         </button>
-        <button data-tab="map" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition cursor-pointer">
+        <button data-tab="map" class="tab-btn px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-white/80 transition cursor-pointer">
           Peta Sebaran LAZ
         </button>
-        <button data-tab="documents" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition cursor-pointer">
+        <button data-tab="documents" class="tab-btn px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-white/80 transition cursor-pointer">
           Katalog Arsip &amp; Dokumen
         </button>
       </nav>
@@ -90,95 +124,95 @@
     <section id="tab-overview" class="space-y-6">
       <!-- KPI Row -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <div class="hz-card-sm p-5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total OPZ Terdata</span>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Semesta</span>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Semesta</span>
           </div>
-          <div id="kpi-total-orgs" class="mt-2 text-3xl font-extrabold text-slate-900">-</div>
+          <div id="kpi-total-orgs" class="mt-2 text-3xl font-extrabold text-slate-900 tabular-nums">-</div>
           <div id="kpi-orgs-sub" class="mt-1.5 text-xs text-slate-500">Memuat data...</div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <div class="hz-card-sm p-5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Penghimpunan LPZN 2025</span>
-            <span id="kpi-himp-yoy" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">-</span>
+            <span id="kpi-himp-yoy" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">-</span>
           </div>
-          <div id="kpi-himp-2025" class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#064e3b]">-</div>
+          <div id="kpi-himp-2025" class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#064e3b] tabular-nums">-</div>
           <div id="kpi-himp-2024" class="mt-1.5 text-xs text-slate-500">2024: -</div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <div class="hz-card-sm p-5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Penyaluran &amp; Mustahik 2025</span>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">Dampak</span>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800">Dampak</span>
           </div>
-          <div id="kpi-sal-2025" class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">-</div>
+          <div id="kpi-sal-2025" class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">-</div>
           <div id="kpi-mustahik-2025" class="mt-1.5 text-xs text-slate-500">Mustahik: -</div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <div class="hz-card-sm p-5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Arsip Laporan &amp; Dokumen</span>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Arsip</span>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Arsip</span>
           </div>
-          <div id="kpi-total-docs" class="mt-2 text-3xl font-extrabold text-slate-900">-</div>
+          <div id="kpi-total-docs" class="mt-2 text-3xl font-extrabold text-slate-900 tabular-nums">-</div>
           <div id="kpi-docs-sub" class="mt-1.5 text-xs text-slate-500">Memuat katalog...</div>
         </div>
       </div>
 
       <!-- Legalitas & Integrasi Badges -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-gradient-to-br from-[#064e3b] to-[#059669] text-white rounded-xl p-4 flex items-center justify-between gap-2 shadow-xs">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+        <div class="bg-gradient-to-br from-[#064e3b] to-[#059669] text-white rounded-[20px] p-4 flex items-center justify-between gap-2 shadow-[0_10px_24px_rgba(6,78,59,0.18)]">
           <div class="min-w-0">
             <div class="text-[11px] text-emerald-100 uppercase font-semibold">Anggota FOZ</div>
-            <div id="badge-foz-cnt" class="text-xl font-bold mt-0.5">-</div>
+            <div id="badge-foz-cnt" class="text-xl font-bold mt-0.5 tabular-nums">-</div>
             <div id="badge-foz-sub" class="text-[10px] text-emerald-100/85 mt-0.5 truncate">-</div>
           </div>
-          <span class="shrink-0 text-xs bg-white/15 text-white px-2.5 py-1 rounded-lg">Jejaring</span>
+          <span class="shrink-0 text-xs bg-white/15 text-white px-2.5 py-1 rounded-full">Jejaring</span>
         </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-2">
+        <div class="hz-card-sm p-4 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="text-[11px] text-slate-500 uppercase font-semibold">LAZ SIMZAT Kemenag</div>
-            <div id="badge-simzat-cnt" class="text-xl font-bold text-slate-900 mt-0.5">-</div>
+            <div id="badge-simzat-cnt" class="text-xl font-bold text-slate-900 mt-0.5 tabular-nums">-</div>
             <div id="badge-simzat-sub" class="text-[10px] text-slate-500 mt-0.5 truncate">-</div>
           </div>
-          <span class="shrink-0 text-xs bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-1 rounded-lg">Acuan LAZ</span>
+          <span class="shrink-0 text-xs bg-emerald-50 text-emerald-700 font-semibold px-2.5 py-1 rounded-full">Acuan LAZ</span>
         </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-2">
+        <div class="hz-card-sm p-4 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="text-[11px] text-slate-500 uppercase font-semibold">Pelapor LPZN 2025</div>
-            <div id="badge-lpzn-cnt" class="text-xl font-bold text-slate-900 mt-0.5">-</div>
+            <div id="badge-lpzn-cnt" class="text-xl font-bold text-slate-900 mt-0.5 tabular-nums">-</div>
             <div class="text-[10px] text-slate-400 mt-0.5 truncate">Entitas unik pelapor</div>
           </div>
-          <span class="shrink-0 text-xs bg-amber-50 text-amber-800 font-semibold px-2.5 py-1 rounded-lg">BAZNAS</span>
+          <span class="shrink-0 text-xs bg-amber-50 text-amber-800 font-semibold px-2.5 py-1 rounded-full">BAZNAS</span>
         </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-2">
+        <div class="hz-card-sm p-4 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="text-[11px] text-slate-500 uppercase font-semibold">Titik Peta &amp; Cabang</div>
-            <div id="badge-geo-cnt" class="text-xl font-bold text-slate-900 mt-0.5">-</div>
+            <div id="badge-geo-cnt" class="text-xl font-bold text-slate-900 mt-0.5 tabular-nums">-</div>
             <div id="badge-geo-sub" class="text-[10px] text-slate-500 mt-0.5 truncate">-</div>
           </div>
-          <span class="shrink-0 text-xs bg-sky-50 text-sky-700 font-semibold px-2.5 py-1 rounded-lg">Geolokasi</span>
+          <span class="shrink-0 text-xs bg-sky-50 text-sky-700 font-semibold px-2.5 py-1 rounded-full">Geolokasi</span>
         </div>
       </div>
 
       <!-- Rubrik Analisis: Kata Data (Slideshow) -->
-      <div id="kata-data-card" class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3.5">
+      <div id="kata-data-card" class="hz-card p-5 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <span class="px-2.5 py-1 rounded-lg bg-gradient-to-br from-[#064e3b] to-[#059669] text-white text-[11px] font-extrabold uppercase tracking-wider shadow-xs">Kata Data</span>
+            <span class="px-3 py-1 rounded-full bg-gradient-to-br from-[#064e3b] to-[#059669] text-white text-[11px] font-extrabold uppercase tracking-wider shadow-xs">Kata Data</span>
             <span class="text-xs text-slate-500 font-medium">Di balik angka triliunan zakat nasional: temuan kunci data primer</span>
           </div>
           <div class="flex items-center gap-1.5">
-            <span id="kd-counter" class="text-[11px] font-bold text-slate-500 mr-1">1 / 6</span>
-            <button id="kd-prev" type="button" title="Slide sebelumnya" class="w-7 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center cursor-pointer transition">&larr;</button>
-            <button id="kd-toggle" type="button" title="Jeda / Putar otomatis" class="px-2.5 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 text-[11px] font-semibold cursor-pointer transition">Jeda</button>
-            <button id="kd-next" type="button" title="Slide berikutnya" class="w-7 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center cursor-pointer transition">&rarr;</button>
+            <span id="kd-counter" class="text-[11px] font-bold text-slate-500 mr-1 tabular-nums">1 / 6</span>
+            <button id="kd-prev" type="button" title="Slide sebelumnya" class="w-7 h-7 rounded-full bg-[#f1f5f3] hover:bg-emerald-50 text-slate-700 text-xs font-bold flex items-center justify-center cursor-pointer transition">&larr;</button>
+            <button id="kd-toggle" type="button" title="Jeda / Putar otomatis" class="px-3 h-7 rounded-full bg-[#f1f5f3] hover:bg-emerald-50 text-slate-600 text-[11px] font-semibold cursor-pointer transition">Jeda</button>
+            <button id="kd-next" type="button" title="Slide berikutnya" class="w-7 h-7 rounded-full bg-[#f1f5f3] hover:bg-emerald-50 text-slate-700 text-xs font-bold flex items-center justify-center cursor-pointer transition">&rarr;</button>
           </div>
         </div>
 
-        <div id="kata-data-stage" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 transition-all">
+        <div id="kata-data-stage" class="rounded-2xl bg-[#f4f7f6] p-4 sm:p-5 transition-all">
           <div class="py-4 text-center text-xs text-slate-400">Memuat temuan Kata Data...</div>
         </div>
 
@@ -189,26 +223,26 @@
       </div>
 
       <!-- Tren Penghimpunan Tahun ke Tahun (2018-2025) -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+      <div class="hz-card p-6 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
             <h2 class="text-sm font-bold text-slate-900">Tren Penghimpunan ZIS-DSKL dari Tahun ke Tahun (2018–2025)</h2>
             <p class="text-xs text-slate-500">Rekap resmi LPZN BAZNAS 2019–2025 &amp; agregasi laporan tahunan per-OPZ</p>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button data-trend-mode="on_bs" class="trend-mode-btn active px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#064e3b] text-white cursor-pointer">
+          <div class="flex flex-wrap items-center gap-1.5 hz-pill-track">
+            <button data-trend-mode="on_bs" class="trend-mode-btn active px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
               On-Balance Sheet (OPZ)
             </button>
-            <button data-trend-mode="grand_total" class="trend-mode-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            <button data-trend-mode="grand_total" class="trend-mode-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
               Grand Total (On + Off BS)
             </button>
-            <button data-trend-mode="fund_types" class="trend-mode-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            <button data-trend-mode="fund_types" class="trend-mode-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
               Per Jenis Dana
             </button>
-            <button data-trend-mode="opz_split" class="trend-mode-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            <button data-trend-mode="opz_split" class="trend-mode-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
               BAZNAS vs LAZ (Per-OPZ)
             </button>
-            <select id="trend-provinsi" class="hidden px-2.5 py-1.5 rounded-lg border border-slate-300 text-[11px] font-medium bg-white">
+            <select id="trend-provinsi" class="hidden px-3 py-1.5 rounded-full bg-white text-[11px] font-medium border-0 shadow-xs">
               <option value="">Semua Provinsi (Nasional)</option>
             </select>
           </div>
@@ -218,68 +252,70 @@
           <canvas id="chart-trends"></canvas>
         </div>
 
-        <div class="overflow-x-auto pt-2 border-t border-slate-100">
+        <div class="overflow-x-auto pt-3">
           <table class="w-full text-xs text-left">
-            <thead class="bg-slate-50 text-slate-600 uppercase text-[11px]">
+            <thead class="text-slate-400 uppercase text-[11px] font-semibold border-b border-slate-100">
               <tr>
-                <th class="py-2 px-3 rounded-l-lg">Tahun</th>
-                <th class="py-2 px-3 text-right">Penghimpunan On-BS</th>
-                <th class="py-2 px-3 text-right">Off-Balance Sheet</th>
-                <th class="py-2 px-3 text-right">Grand Total Nasional</th>
-                <th class="py-2 px-3 text-right">Pertumbuhan YoY</th>
-                <th class="py-2 px-3 text-right">Penyaluran On-BS</th>
-                <th class="py-2 px-3 rounded-r-lg">Sumber Resmi</th>
+                <th class="py-2.5 px-3">Tahun</th>
+                <th class="py-2.5 px-3 text-right">Penghimpunan On-BS</th>
+                <th class="py-2.5 px-3 text-right">Off-Balance Sheet</th>
+                <th class="py-2.5 px-3 text-right">Grand Total Nasional</th>
+                <th class="py-2.5 px-3 text-right">Pertumbuhan YoY</th>
+                <th class="py-2.5 px-3 text-right">Penyaluran On-BS</th>
+                <th class="py-2.5 px-3">Sumber Resmi</th>
               </tr>
             </thead>
-            <tbody id="trends-table-body" class="divide-y divide-slate-100"></tbody>
+            <tbody id="trends-table-body" class="divide-y divide-slate-100/80 tabular-nums"></tbody>
           </table>
         </div>
       </div>
 
       <!-- Penghimpunan Zakat Murni vs Harga Emas Antam (Overlay) -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+      <div class="hz-card p-6 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
             <h2 class="text-sm font-bold text-slate-900">Penghimpunan Zakat Murni vs Harga Emas Antam (Overlay)</h2>
             <p class="text-xs text-slate-500">Khusus dana <strong>Zakat</strong> (Zakat Maal + Zakat Fitrah, di luar Infak/Kurban/DSKL) dibandingkan dengan harga emas Antam 1 gr &amp; nilai riil setara emas</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button data-zg-mode="national" class="zg-mode-btn active px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#064e3b] text-white cursor-pointer">
-              Nasional (2018–2025)
-            </button>
-            <button data-zg-mode="dd" class="zg-mode-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
-              Dompet Dhuafa (2010–2025)
-            </button>
-            <button data-zg-mode="daily" class="zg-mode-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
-              Harga Emas Harian (2010–2026)
-            </button>
-            <select id="zg-gold-ref" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-[11px] font-medium bg-white">
+            <div class="flex flex-wrap items-center gap-1 hz-pill-track">
+              <button data-zg-mode="national" class="zg-mode-btn active px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
+                Nasional (2018–2025)
+              </button>
+              <button data-zg-mode="dd" class="zg-mode-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+                Dompet Dhuafa (2010–2025)
+              </button>
+              <button data-zg-mode="daily" class="zg-mode-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+                Harga Emas Harian (2010–2026)
+              </button>
+            </div>
+            <select id="zg-gold-ref" class="hz-input px-3.5 py-1.5 text-[11px] font-medium">
               <option value="avg">Acuan Emas: Rata-Rata Tahun</option>
               <option value="end">Acuan Emas: Akhir Tahun</option>
             </select>
-            <div id="zg-range-wrap" class="hidden flex items-center gap-1">
-              <button data-gold-range="1y" class="zg-range-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">1 Thn</button>
-              <button data-gold-range="3y" class="zg-range-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">3 Thn</button>
-              <button data-gold-range="5y" class="zg-range-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">5 Thn</button>
-              <button data-gold-range="all" class="zg-range-btn active px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-600 text-white cursor-pointer">Semua 2010–2026</button>
+            <div id="zg-range-wrap" class="hidden flex items-center gap-1 hz-pill-track">
+              <button data-gold-range="1y" class="zg-range-btn px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">1 Thn</button>
+              <button data-gold-range="3y" class="zg-range-btn px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">3 Thn</button>
+              <button data-gold-range="5y" class="zg-range-btn px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">5 Thn</button>
+              <button data-gold-range="all" class="zg-range-btn active px-3 py-1.5 rounded-full text-[11px] font-semibold bg-amber-600 text-white cursor-pointer">Semua 2010–2026</button>
             </div>
           </div>
         </div>
 
-        <div id="zg-kpi-strip" class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-3.5">
+        <div id="zg-kpi-strip" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="rounded-2xl bg-amber-50/75 p-4">
             <div class="text-[11px] font-semibold uppercase text-amber-800">Harga Emas Antam Terbaru</div>
-            <div id="zg-kpi-gold" class="text-lg font-extrabold text-amber-900 mt-0.5">-</div>
+            <div id="zg-kpi-gold" class="text-lg font-extrabold text-amber-900 mt-0.5 tabular-nums">-</div>
             <div id="zg-kpi-gold-sub" class="text-[11px] text-amber-700 mt-0.5">Memuat data emas...</div>
           </div>
-          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+          <div class="rounded-2xl bg-[#f4f7f6] p-4">
             <div class="text-[11px] font-semibold uppercase text-slate-600">Nisab Zakat Maal (85 gr Emas)</div>
-            <div id="zg-kpi-nisab" class="text-lg font-extrabold text-slate-900 mt-0.5">-</div>
+            <div id="zg-kpi-nisab" class="text-lg font-extrabold text-slate-900 mt-0.5 tabular-nums">-</div>
             <div id="zg-kpi-nisab-sub" class="text-[11px] text-slate-500 mt-0.5">Setara per bulan: -</div>
           </div>
-          <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5">
+          <div class="rounded-2xl bg-emerald-50/75 p-4">
             <div id="zg-kpi-real-title" class="text-[11px] font-semibold uppercase text-emerald-800">Zakat Murni Setara Emas</div>
-            <div id="zg-kpi-real" class="text-lg font-extrabold text-[#064e3b] mt-0.5">-</div>
+            <div id="zg-kpi-real" class="text-lg font-extrabold text-[#064e3b] mt-0.5 tabular-nums">-</div>
             <div id="zg-kpi-real-sub" class="text-[11px] text-emerald-700 mt-0.5">-</div>
           </div>
         </div>
@@ -288,33 +324,33 @@
           <canvas id="chart-zakat-gold"></canvas>
         </div>
 
-        <div id="zg-insight-note" class="rounded-xl border border-amber-200/80 bg-amber-50/40 px-3.5 py-2.5 text-[11px] text-slate-700">
+        <div id="zg-insight-note" class="rounded-2xl bg-amber-50/60 px-4 py-3 text-[11px] text-slate-700">
           Memuat analisis nilai riil setara emas...
         </div>
 
-        <div class="overflow-x-auto pt-2 border-t border-slate-100">
+        <div class="overflow-x-auto pt-2">
           <table class="w-full text-xs text-left">
-            <thead id="zg-table-head" class="bg-slate-50 text-slate-600 uppercase text-[11px]"></thead>
-            <tbody id="zg-table-body" class="divide-y divide-slate-100"></tbody>
+            <thead id="zg-table-head" class="text-slate-400 uppercase text-[11px] font-semibold border-b border-slate-100"></thead>
+            <tbody id="zg-table-body" class="divide-y divide-slate-100/80 tabular-nums"></tbody>
           </table>
         </div>
       </div>
 
       <!-- Pertumbuhan Jumlah Lembaga Zakat (2019-2026) -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+      <div class="hz-card p-6 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
             <h2 class="text-sm font-bold text-slate-900">Pertumbuhan Jumlah Lembaga Zakat dari Tahun ke Tahun (2019–2026)</h2>
             <p class="text-xs text-slate-500">Rekap resmi LPZN BAZNAS 2019–2025 &amp; direktori izin LAZ SIMZAT Kemenag RI 2026</p>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button data-org-mode="laz_scale" class="org-trend-btn active px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#064e3b] text-white cursor-pointer">
+          <div class="flex flex-wrap items-center gap-1 hz-pill-track">
+            <button data-org-mode="laz_scale" class="org-trend-btn active px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
               Pertumbuhan LAZ per Skala (2019–2026)
             </button>
-            <button data-org-mode="opz_total" class="org-trend-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            <button data-org-mode="opz_total" class="org-trend-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
               Total OPZ: BAZNAS vs LAZ (2019–2025)
             </button>
-            <button data-org-mode="compliance" class="org-trend-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            <button data-org-mode="compliance" class="org-trend-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
               Kepatuhan Pelaporan LPZN (2022–2025)
             </button>
           </div>
@@ -324,29 +360,29 @@
           <canvas id="chart-org-trends"></canvas>
         </div>
 
-        <div class="overflow-x-auto pt-2 border-t border-slate-100">
+        <div class="overflow-x-auto pt-2">
           <table class="w-full text-xs text-left">
-            <thead class="bg-slate-50 text-slate-600 uppercase text-[11px]">
+            <thead class="text-slate-400 uppercase text-[11px] font-semibold border-b border-slate-100">
               <tr>
-                <th class="py-2 px-3 rounded-l-lg">Tahun</th>
-                <th class="py-2 px-3 text-right">BAZNAS (P/Pr/KK)</th>
-                <th class="py-2 px-3 text-right">LAZ Nas</th>
-                <th class="py-2 px-3 text-right">LAZ Prov</th>
-                <th class="py-2 px-3 text-right">LAZ Kab/Kota</th>
-                <th class="py-2 px-3 text-right">Total LAZ (YoY)</th>
-                <th class="py-2 px-3 text-right">Total OPZ</th>
-                <th class="py-2 px-3 text-right">Kepatuhan</th>
-                <th class="py-2 px-3 rounded-r-lg">Sumber</th>
+                <th class="py-2.5 px-3">Tahun</th>
+                <th class="py-2.5 px-3 text-right">BAZNAS (P/Pr/KK)</th>
+                <th class="py-2.5 px-3 text-right">LAZ Nas</th>
+                <th class="py-2.5 px-3 text-right">LAZ Prov</th>
+                <th class="py-2.5 px-3 text-right">LAZ Kab/Kota</th>
+                <th class="py-2.5 px-3 text-right">Total LAZ (YoY)</th>
+                <th class="py-2.5 px-3 text-right">Total OPZ</th>
+                <th class="py-2.5 px-3 text-right">Kepatuhan</th>
+                <th class="py-2.5 px-3">Sumber</th>
               </tr>
             </thead>
-            <tbody id="org-trends-table-body" class="divide-y divide-slate-100"></tbody>
+            <tbody id="org-trends-table-body" class="divide-y divide-slate-100/80 tabular-nums"></tbody>
           </table>
         </div>
       </div>
 
       <!-- Charts Row -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+        <div class="hz-card p-6">
           <div class="flex items-center justify-between mb-4">
             <div>
               <h2 class="text-sm font-bold text-slate-900">Distribusi Penyaluran per Bidang (2025)</h2>
@@ -358,7 +394,7 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+        <div class="hz-card p-6">
           <div class="flex items-center justify-between mb-4">
             <div>
               <h2 class="text-sm font-bold text-slate-900">Distribusi Penyaluran per Asnaf (2025)</h2>
@@ -373,7 +409,7 @@
 
       <!-- Komponen Penghimpunan & Kesiapan Dokumen -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+        <div class="hz-card p-6">
           <h2 class="text-sm font-bold text-slate-900 mb-1">Komposisi Penghimpunan 2025</h2>
           <p class="text-xs text-slate-500 mb-4">Zakat Maal, Fitrah, Infak/Sedekah, Kurban &amp; DSKL</p>
           <div class="h-56">
@@ -381,7 +417,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5">
+        <div class="lg:col-span-2 hz-card p-6">
           <div class="flex items-center justify-between mb-4">
             <div>
               <h2 class="text-sm font-bold text-slate-900">Top 10 Provinsi Penghimpunan Terbesar (2025)</h2>
@@ -390,22 +426,22 @@
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-xs text-left">
-              <thead class="bg-slate-50 text-slate-600 uppercase text-[11px]">
+              <thead class="text-slate-400 uppercase text-[11px] font-semibold border-b border-slate-100">
                 <tr>
-                  <th class="py-2.5 px-3 rounded-l-lg">Provinsi</th>
+                  <th class="py-2.5 px-3">Provinsi</th>
                   <th class="py-2.5 px-3 text-right">Jml OPZ</th>
                   <th class="py-2.5 px-3 text-right">BAZNAS / LAZ</th>
-                  <th class="py-2.5 px-3 text-right rounded-r-lg">Penghimpunan 2025</th>
+                  <th class="py-2.5 px-3 text-right">Penghimpunan 2025</th>
                 </tr>
               </thead>
-              <tbody id="top-provinces-body" class="divide-y divide-slate-100"></tbody>
+              <tbody id="top-provinces-body" class="divide-y divide-slate-100/80 tabular-nums"></tbody>
             </table>
           </div>
         </div>
       </div>
 
       <!-- Top 15 OPZ -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5">
+      <div class="hz-card p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h2 class="text-sm font-bold text-slate-900">Top 15 Pengelola Zakat (Penghimpunan LPZN 2025)</h2>
@@ -414,19 +450,19 @@
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs text-left">
-            <thead class="bg-slate-50 text-slate-600 uppercase text-[11px]">
+            <thead class="text-slate-400 uppercase text-[11px] font-semibold border-b border-slate-100">
               <tr>
-                <th class="py-2.5 px-3 rounded-l-lg">#</th>
+                <th class="py-2.5 px-3">#</th>
                 <th class="py-2.5 px-3">Lembaga</th>
                 <th class="py-2.5 px-3">Jenis &amp; Skala</th>
                 <th class="py-2.5 px-3">Provinsi</th>
                 <th class="py-2.5 px-3 text-right">Penghimpunan 2025</th>
                 <th class="py-2.5 px-3 text-right">Penyaluran 2025</th>
                 <th class="py-2.5 px-3 text-right">Mustahik</th>
-                <th class="py-2.5 px-3 text-center rounded-r-lg">Arsip PDF</th>
+                <th class="py-2.5 px-3 text-center">Arsip PDF</th>
               </tr>
             </thead>
-            <tbody id="top-opz-body" class="divide-y divide-slate-100"></tbody>
+            <tbody id="top-opz-body" class="divide-y divide-slate-100/80 tabular-nums"></tbody>
           </table>
         </div>
       </div>
@@ -434,24 +470,24 @@
 
     <!-- TAB 2: DIREKTORI SEMESTA OPZ -->
     <section id="tab-directory" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+      <div class="hz-card p-5 space-y-4">
         <div class="flex flex-col lg:flex-row gap-3">
           <div class="flex-1 relative">
             <input id="dir-search" type="text" placeholder="Cari nama OPZ, nama yayasan/SIMZAT, kode PZ, atau provinsi..."
-              class="w-full pl-4 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
+              class="hz-input w-full pl-5 pr-10 py-2.5 text-sm" />
           </div>
-          <select id="dir-jenis" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-medium bg-white">
+          <select id="dir-jenis" class="hz-input px-4 py-2.5 text-xs font-medium">
             <option value="">Semua Jenis (LAZ &amp; BAZNAS)</option>
             <option value="LAZ">Hanya LAZ</option>
             <option value="BAZNAS">Hanya BAZNAS</option>
           </select>
-          <select id="dir-skala" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-medium bg-white">
+          <select id="dir-skala" class="hz-input px-4 py-2.5 text-xs font-medium">
             <option value="">Semua Skala</option>
           </select>
-          <select id="dir-provinsi" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-medium bg-white">
+          <select id="dir-provinsi" class="hz-input px-4 py-2.5 text-xs font-medium">
             <option value="">Semua Provinsi</option>
           </select>
-          <select id="dir-sort" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-medium bg-white">
+          <select id="dir-sort" class="hz-input px-4 py-2.5 text-xs font-medium">
             <option value="penghimpunan_desc">Urut: Penghimpunan Tertinggi</option>
             <option value="penyaluran_desc">Urut: Penyaluran Tertinggi</option>
             <option value="mustahik_desc">Urut: Mustahik Terbanyak</option>
@@ -460,7 +496,7 @@
           </select>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
           <div class="flex flex-wrap items-center gap-4 text-xs">
             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
               <input id="dir-foz" type="checkbox" class="rounded text-emerald-700 focus:ring-emerald-600" />
@@ -479,10 +515,10 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-        <div class="overflow-x-auto">
+      <div class="hz-card overflow-hidden">
+        <div class="overflow-x-auto px-2 pt-2">
           <table class="w-full text-xs text-left">
-            <thead class="bg-slate-50 text-slate-600 uppercase text-[11px] border-b border-slate-200">
+            <thead class="text-slate-400 uppercase text-[11px] font-semibold border-b border-slate-100">
               <tr>
                 <th class="py-3 px-4">Lembaga &amp; Kode</th>
                 <th class="py-3 px-3">Kategori &amp; Skala</th>
@@ -493,15 +529,15 @@
                 <th class="py-3 px-4 text-center">Dokumen</th>
               </tr>
             </thead>
-            <tbody id="dir-table-body" class="divide-y divide-slate-100"></tbody>
+            <tbody id="dir-table-body" class="divide-y divide-slate-100/80 tabular-nums"></tbody>
           </table>
         </div>
-        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
-          <button id="dir-prev" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-semibold text-slate-700 disabled:opacity-40 cursor-pointer">
+        <div class="px-5 py-3.5 bg-[#f7faf9] flex items-center justify-between text-xs">
+          <button id="dir-prev" class="px-4 py-1.5 rounded-full bg-white shadow-xs font-semibold text-slate-700 disabled:opacity-40 cursor-pointer">
             &larr; Sebelumnya
           </button>
           <span id="dir-page-info" class="text-slate-600 font-medium">Halaman 1</span>
-          <button id="dir-next" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-semibold text-slate-700 disabled:opacity-40 cursor-pointer">
+          <button id="dir-next" class="px-4 py-1.5 rounded-full bg-white shadow-xs font-semibold text-slate-700 disabled:opacity-40 cursor-pointer">
             Berikutnya &rarr;
           </button>
         </div>
@@ -510,79 +546,79 @@
 
     <!-- TAB 3: PETA SEBARAN LAZ -->
     <section id="tab-map" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="hz-card p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-sm font-bold text-slate-900">Peta Sebaran LAZ &amp; Perwakilan Daerah (Model Neo Digizakat)</h2>
           <p class="text-xs text-slate-500">Titik hijau: Kantor Pusat LAZ berizin · Titik emas: Kantor Perwakilan Daerah</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
-          <select id="map-skala" class="px-3 py-2 rounded-xl border border-slate-300 bg-white font-medium">
+          <select id="map-skala" class="hz-input px-4 py-2 font-medium">
             <option value="">Semua Skala</option>
             <option value="Nasional">Nasional</option>
             <option value="Provinsi">Provinsi</option>
             <option value="Kab/Kota">Kab/Kota</option>
           </select>
-          <select id="map-provinsi" class="px-3 py-2 rounded-xl border border-slate-300 bg-white font-medium">
+          <select id="map-provinsi" class="hz-input px-4 py-2 font-medium">
             <option value="">Semua Provinsi</option>
           </select>
-          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+          <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#f3f6f5] cursor-pointer">
             <input id="map-show-branches" type="checkbox" checked class="rounded text-amber-600" />
             <span class="font-medium">Tampilkan Perwakilan</span>
           </label>
-          <span id="map-counter" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 font-semibold">- titik</span>
+          <span id="map-counter" class="px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 font-semibold">- titik</span>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-2 shadow-xs">
-        <div id="leaflet-map" class="w-full h-[560px] rounded-xl"></div>
+      <div class="hz-card p-2.5">
+        <div id="leaflet-map" class="w-full h-[560px] rounded-2xl"></div>
       </div>
     </section>
 
     <!-- TAB 4: KATALOG & PIPELINE DOKUMEN -->
     <section id="tab-documents" class="hidden space-y-5">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div class="bg-white rounded-xl border border-slate-200 p-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+        <div class="hz-card-sm p-4">
           <div class="text-[11px] font-semibold uppercase text-slate-500">Total File Katalog</div>
-          <div id="doc-stat-total" class="text-2xl font-extrabold text-slate-900 mt-1">-</div>
+          <div id="doc-stat-total" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">-</div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <div class="hz-card-sm p-4">
           <div class="text-[11px] font-semibold uppercase text-emerald-700">Text PDF (Terindeks)</div>
-          <div id="doc-stat-text" class="text-2xl font-extrabold text-emerald-700 mt-1">-</div>
+          <div id="doc-stat-text" class="text-2xl font-extrabold text-emerald-700 mt-1 tabular-nums">-</div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <div class="hz-card-sm p-4">
           <div class="text-[11px] font-semibold uppercase text-amber-700">Dokumen Scan (PDF/Gambar)</div>
-          <div id="doc-stat-scan" class="text-2xl font-extrabold text-amber-700 mt-1">-</div>
+          <div id="doc-stat-scan" class="text-2xl font-extrabold text-amber-700 mt-1 tabular-nums">-</div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <div class="hz-card-sm p-4">
           <div class="text-[11px] font-semibold uppercase text-slate-500">Total Halaman &amp; Ukuran</div>
-          <div id="doc-stat-pages" class="text-lg font-extrabold text-slate-900 mt-1">-</div>
+          <div id="doc-stat-pages" class="text-lg font-extrabold text-slate-900 mt-1 tabular-nums">-</div>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap gap-3 items-center">
+      <div class="hz-card p-4 flex flex-wrap gap-3 items-center">
         <input id="doc-search" type="text" placeholder="Cari nama file PDF, nama OPZ, atau folder..."
-          class="flex-1 min-w-[220px] px-4 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-        <select id="doc-koleksi" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+          class="hz-input flex-1 min-w-[220px] px-4 py-2 text-xs" />
+        <select id="doc-koleksi" class="hz-input px-4 py-2 text-xs">
           <option value="">Semua Koleksi</option>
         </select>
-        <select id="doc-type" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+        <select id="doc-type" class="hz-input px-4 py-2 text-xs">
           <option value="">Semua Tipe Dokumen</option>
         </select>
-        <select id="doc-format" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+        <select id="doc-format" class="hz-input px-4 py-2 text-xs">
           <option value="">Semua Format</option>
           <option value="text_pdf">Text PDF</option>
           <option value="scanned_pdf">Scanned PDF</option>
           <option value="image">Gambar (JPG/PNG)</option>
         </select>
-        <select id="doc-tahun" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+        <select id="doc-tahun" class="hz-input px-4 py-2 text-xs">
           <option value="">Semua Tahun</option>
         </select>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-        <div class="overflow-x-auto">
+      <div class="hz-card overflow-hidden">
+        <div class="overflow-x-auto px-2 pt-2">
           <table class="w-full text-xs text-left">
-            <thead class="bg-slate-50 text-slate-600 uppercase text-[11px] border-b border-slate-200">
+            <thead class="text-slate-400 uppercase text-[11px] font-semibold border-b border-slate-100">
               <tr>
                 <th class="py-3 px-4">Nama File &amp; Koleksi</th>
                 <th class="py-3 px-3">Lembaga Terkait</th>
@@ -592,15 +628,15 @@
                 <th class="py-3 px-4 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody id="doc-table-body" class="divide-y divide-slate-100"></tbody>
+            <tbody id="doc-table-body" class="divide-y divide-slate-100/80"></tbody>
           </table>
         </div>
-        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
-          <button id="doc-prev" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-semibold text-slate-700 disabled:opacity-40 cursor-pointer">
+        <div class="px-5 py-3.5 bg-[#f7faf9] flex items-center justify-between text-xs">
+          <button id="doc-prev" class="px-4 py-1.5 rounded-full bg-white shadow-xs font-semibold text-slate-700 disabled:opacity-40 cursor-pointer">
             &larr; Sebelumnya
           </button>
           <span id="doc-page-info" class="text-slate-600 font-medium">Halaman 1</span>
-          <button id="doc-next" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-semibold text-slate-700 disabled:opacity-40 cursor-pointer">
+          <button id="doc-next" class="px-4 py-1.5 rounded-full bg-white shadow-xs font-semibold text-slate-700 disabled:opacity-40 cursor-pointer">
             Berikutnya &rarr;
           </button>
         </div>
@@ -650,7 +686,14 @@
       charts: {},
     };
 
-    if (window.Chart) Chart.defaults.locale = "id-ID";
+    if (window.Chart) {
+      Chart.defaults.locale = "id-ID";
+      Chart.defaults.font.family = "'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif";
+      Chart.defaults.color = "#64748b";
+      Chart.defaults.elements.bar.borderRadius = 10;
+      Chart.defaults.scale.grid.color = "rgba(15, 23, 42, 0.055)";
+      Chart.defaults.scale.border.display = false;
+    }
 
     const IS_STATIC_MODE =
       Boolean(window.HAZANA_STATIC) ||
@@ -1047,15 +1090,15 @@
       const c = kdState.slides[kdState.index];
 
       if (counter) counter.textContent = `${kdState.index + 1} / ${total}`;
-      stage.className = `rounded-xl border ${c.borderCls} p-4 sm:p-6 transition-all`;
+      stage.className = `rounded-2xl ${c.borderCls} p-4 sm:p-6 transition-all`;
       stage.innerHTML = `
         <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-7">
           <div class="md:w-72 shrink-0 space-y-1.5">
             <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${c.badgeCls}">${esc(c.tag)}</span>
-            <div class="text-4xl sm:text-5xl font-black tracking-tight leading-none pt-1 ${c.numCls}">${c.headline}</div>
+            <div class="text-4xl sm:text-5xl font-black tracking-tight leading-none pt-1 tabular-nums ${c.numCls}">${c.headline}</div>
             <div class="text-xs sm:text-[13px] font-extrabold uppercase tracking-wide text-slate-900 leading-snug pt-0.5">${c.title}</div>
           </div>
-          <div class="flex-1 md:border-l md:border-slate-200/80 md:pl-6 space-y-2">
+          <div class="flex-1 md:border-l md:border-slate-900/10 md:pl-6 space-y-2">
             <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${c.body}</p>
             <div class="text-[11px] text-slate-500 font-medium">Sumber: ${esc(c.source)}</div>
           </div>
@@ -1088,7 +1131,7 @@
         {
           tag: "ILUSI PERTUMBUHAN?",
           badgeCls: "bg-amber-100 text-amber-800",
-          borderCls: "border-amber-200 bg-amber-50/45",
+          borderCls: "bg-amber-50/75",
           numCls: "text-amber-900",
           headline: fmtPct(obs.off_bs_growth_share_24_25_pct, 1, false),
           title: "BUKAN MASUK KAS OPZ",
@@ -1098,7 +1141,7 @@
         {
           tag: "ALARM ORGANIK",
           badgeCls: "bg-rose-100 text-rose-800",
-          borderCls: "border-rose-200 bg-rose-50/40",
+          borderCls: "bg-rose-50/70",
           numCls: "text-rose-800",
           headline: fmtPct(se.same_entity_yoy_pct, 2, true),
           title: `${fmtNum(se.same_entity_n)} OPZ SAMA JUSTRU TURUN`,
@@ -1108,7 +1151,7 @@
         {
           tag: "KALAH DARI EMAS",
           badgeCls: "bg-amber-100 text-amber-900",
-          borderCls: "border-amber-200 bg-amber-50/40",
+          borderCls: "bg-amber-50/70",
           numCls: "text-amber-800",
           headline: fmtPct(zg.zakat_real_gold_yoy_25_pct, 1, true),
           title: "NILAI EMAS BALIK KE 2018",
@@ -1117,8 +1160,8 @@
         },
         {
           tag: "ISI OFF-BALANCE",
-          badgeCls: "bg-slate-200 text-slate-800",
-          borderCls: "border-slate-200 bg-slate-50/80",
+          badgeCls: "bg-slate-200/80 text-slate-800",
+          borderCls: "bg-[#f3f6f5]",
           numCls: "text-slate-900",
           headline: fmtPct(comp.kurban_2023_pct, 1, false),
           title: "DANA KURBAN MASYARAKAT",
@@ -1128,7 +1171,7 @@
         {
           tag: "EFEK PARETO",
           badgeCls: "bg-emerald-100 text-emerald-800",
-          borderCls: "border-emerald-200 bg-emerald-50/45",
+          borderCls: "bg-emerald-50/75",
           numCls: "text-[#064e3b]",
           headline: fmtPct(conc.laz_share_pct, 1, false),
           title: `DIHIMPUN OLEH ${fmtDec(conc.laz_reporter_share_pct, 0, 0)}% LAZ`,
@@ -1138,7 +1181,7 @@
         {
           tag: "AKAR RUMPUT FOZ",
           badgeCls: "bg-sky-100 text-sky-800",
-          borderCls: "border-sky-200 bg-sky-50/45",
+          borderCls: "bg-sky-50/75",
           numCls: "text-sky-900",
           headline: fmtPct(gr.foz_kabkota_pct, 1, false),
           title: "ANGGOTA FOZ DI KAB/KOTA",
@@ -1201,7 +1244,7 @@
                 Number((v / 1e9).toFixed(2))
               ),
               backgroundColor: ["#064e3b", "#059669", "#10b981", "#d97706", "#0284c7", "#64748b"],
-              borderRadius: 6,
+              borderRadius: 10,
             },
           ],
         },
@@ -1217,6 +1260,7 @@
             },
           },
           scales: {
+            x: { grid: { display: false } },
             y: {
               beginAtZero: true,
               ticks: { callback: (v) => "Rp " + fmtDec(v, 2) + " M" },
@@ -1243,7 +1287,7 @@
                 asn.riqab,
               ].map((v) => Number((v / 1e9).toFixed(2))),
               backgroundColor: "#047857",
-              borderRadius: 6,
+              borderRadius: 10,
             },
           ],
         },
@@ -1264,6 +1308,7 @@
               beginAtZero: true,
               ticks: { callback: (v) => "Rp " + fmtDec(v, 2) + " M" },
             },
+            y: { grid: { display: false } },
           },
         },
       });
@@ -1430,7 +1475,7 @@
             },
           },
           scales: {
-            x: { stacked },
+            x: { stacked, grid: { display: false } },
             y: {
               stacked,
               beginAtZero: true,
@@ -1447,8 +1492,8 @@
         document.querySelectorAll(".trend-mode-btn").forEach((b) => {
           const isAct = b === btn;
           b.className = isAct
-            ? "trend-mode-btn active px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#064e3b] text-white cursor-pointer"
-            : "trend-mode-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+            ? "trend-mode-btn active px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer"
+            : "trend-mode-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer";
         });
         renderTrendChart();
       });
@@ -1654,7 +1699,7 @@
               data: zakatScaled,
               backgroundColor: "#064e3b",
               hoverBackgroundColor: "#047857",
-              borderRadius: 6,
+              borderRadius: 10,
               yAxisID: "y",
               order: 2,
             },
@@ -1817,8 +1862,8 @@
         document.querySelectorAll(".zg-mode-btn").forEach((b) => {
           const isAct = b === btn;
           b.className = isAct
-            ? "zg-mode-btn active px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#064e3b] text-white cursor-pointer"
-            : "zg-mode-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+            ? "zg-mode-btn active px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer"
+            : "zg-mode-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer";
         });
         renderZakatGoldSection();
       });
@@ -1835,8 +1880,8 @@
         document.querySelectorAll(".zg-range-btn").forEach((b) => {
           const isAct = b === btn;
           b.className = isAct
-            ? "zg-range-btn active px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-600 text-white cursor-pointer"
-            : "zg-range-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+            ? "zg-range-btn active px-3 py-1.5 rounded-full text-[11px] font-semibold bg-amber-600 text-white cursor-pointer"
+            : "zg-range-btn px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer";
         });
         renderZakatGoldChart();
       });
@@ -1898,7 +1943,7 @@
           },
         },
         scales: {
-          x: { stacked: true },
+          x: { stacked: true, grid: { display: false } },
           y: { stacked: true, beginAtZero: true, ticks: { callback: (v) => fmtNum(v) } },
         },
       };
@@ -1982,8 +2027,8 @@
         document.querySelectorAll(".org-trend-btn").forEach((b) => {
           const isAct = b === btn;
           b.className = isAct
-            ? "org-trend-btn active px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-[#064e3b] text-white cursor-pointer"
-            : "org-trend-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+            ? "org-trend-btn active px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer"
+            : "org-trend-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer";
         });
         renderOrgCountChart();
       });
