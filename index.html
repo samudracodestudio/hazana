@@ -39,8 +39,15 @@
     }
     .hz-pill-track {
       background: #f1f5f3;
-      border-radius: 9999px;
+      border-radius: 16px;
       padding: 4px;
+      display: inline-flex;
+      width: fit-content;
+    }
+    @media (min-width: 640px) {
+      .hz-pill-track {
+        border-radius: 9999px;
+      }
     }
     .hz-input {
       background: #f3f6f5;
@@ -229,20 +236,22 @@
             <h2 class="text-sm font-bold text-slate-900">Tren Penghimpunan ZIS-DSKL dari Tahun ke Tahun (2018–2025)</h2>
             <p class="text-xs text-slate-500">Rekap resmi LPZN BAZNAS 2019–2025 &amp; agregasi laporan tahunan per-OPZ</p>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5 hz-pill-track">
-            <button data-trend-mode="on_bs" class="trend-mode-btn active px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
-              On-Balance Sheet (OPZ)
-            </button>
-            <button data-trend-mode="grand_total" class="trend-mode-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
-              Grand Total (On + Off BS)
-            </button>
-            <button data-trend-mode="fund_types" class="trend-mode-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
-              Per Jenis Dana
-            </button>
-            <button data-trend-mode="opz_split" class="trend-mode-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
-              BAZNAS vs LAZ (Per-OPZ)
-            </button>
-            <select id="trend-provinsi" class="hidden px-3 py-1.5 rounded-full bg-white text-[11px] font-medium border-0 shadow-xs">
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="flex flex-wrap items-center gap-1 hz-pill-track shrink-0">
+              <button data-trend-mode="on_bs" class="trend-mode-btn active whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
+                On-BS (OPZ)
+              </button>
+              <button data-trend-mode="grand_total" class="trend-mode-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+                Grand Total
+              </button>
+              <button data-trend-mode="fund_types" class="trend-mode-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+                Per Jenis Dana
+              </button>
+              <button data-trend-mode="opz_split" class="trend-mode-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+                BAZNAS vs LAZ
+              </button>
+            </div>
+            <select id="trend-provinsi" class="hidden hz-input px-3.5 py-1.5 text-[11px] font-medium">
               <option value="">Semua Provinsi (Nasional)</option>
             </select>
           </div>
@@ -277,27 +286,27 @@
             <h2 class="text-sm font-bold text-slate-900">Penghimpunan Zakat Murni vs Harga Emas Antam (Overlay)</h2>
             <p class="text-xs text-slate-500">Khusus dana <strong>Zakat</strong> (Zakat Maal + Zakat Fitrah, di luar Infak/Kurban/DSKL) dibandingkan dengan harga emas Antam 1 gr &amp; nilai riil setara emas</p>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <div class="flex flex-wrap items-center gap-1 hz-pill-track">
-              <button data-zg-mode="national" class="zg-mode-btn active px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
-                Nasional (2018–2025)
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="flex flex-wrap items-center gap-1 hz-pill-track shrink-0">
+              <button data-zg-mode="national" class="zg-mode-btn active whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
+                Nasional
               </button>
-              <button data-zg-mode="dd" class="zg-mode-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
-                Dompet Dhuafa (2010–2025)
+              <button data-zg-mode="dd" class="zg-mode-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+                Dompet Dhuafa
               </button>
-              <button data-zg-mode="daily" class="zg-mode-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
-                Harga Emas Harian (2010–2026)
+              <button data-zg-mode="daily" class="zg-mode-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+                Emas Harian
               </button>
             </div>
             <select id="zg-gold-ref" class="hz-input px-3.5 py-1.5 text-[11px] font-medium">
               <option value="avg">Acuan Emas: Rata-Rata Tahun</option>
               <option value="end">Acuan Emas: Akhir Tahun</option>
             </select>
-            <div id="zg-range-wrap" class="hidden flex items-center gap-1 hz-pill-track">
-              <button data-gold-range="1y" class="zg-range-btn px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">1 Thn</button>
-              <button data-gold-range="3y" class="zg-range-btn px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">3 Thn</button>
-              <button data-gold-range="5y" class="zg-range-btn px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">5 Thn</button>
-              <button data-gold-range="all" class="zg-range-btn active px-3 py-1.5 rounded-full text-[11px] font-semibold bg-amber-600 text-white cursor-pointer">Semua 2010–2026</button>
+            <div id="zg-range-wrap" class="hidden flex items-center gap-1 hz-pill-track shrink-0">
+              <button data-gold-range="1y" class="zg-range-btn whitespace-nowrap px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">1 Thn</button>
+              <button data-gold-range="3y" class="zg-range-btn whitespace-nowrap px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">3 Thn</button>
+              <button data-gold-range="5y" class="zg-range-btn whitespace-nowrap px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">5 Thn</button>
+              <button data-gold-range="all" class="zg-range-btn active whitespace-nowrap px-3 py-1.5 rounded-full text-[11px] font-semibold bg-amber-600 text-white cursor-pointer">Semua 2010–2026</button>
             </div>
           </div>
         </div>
@@ -340,18 +349,18 @@
       <div class="hz-card p-6 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
-            <h2 class="text-sm font-bold text-slate-900">Pertumbuhan Jumlah Lembaga Zakat dari Tahun ke Tahun (2019–2026)</h2>
+            <h2 class="text-sm font-bold text-slate-900">Pertumbuhan Jumlah Lembaga Zakat (2019–2026)</h2>
             <p class="text-xs text-slate-500">Rekap resmi LPZN BAZNAS 2019–2025 &amp; direktori izin LAZ SIMZAT Kemenag RI 2026</p>
           </div>
-          <div class="flex flex-wrap items-center gap-1 hz-pill-track">
-            <button data-org-mode="laz_scale" class="org-trend-btn active px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
-              Pertumbuhan LAZ per Skala (2019–2026)
+          <div class="flex flex-wrap items-center gap-1 hz-pill-track shrink-0">
+            <button data-org-mode="laz_scale" class="org-trend-btn active whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer">
+              LAZ per Skala
             </button>
-            <button data-org-mode="opz_total" class="org-trend-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
-              Total OPZ: BAZNAS vs LAZ (2019–2025)
+            <button data-org-mode="opz_total" class="org-trend-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+              BAZNAS vs LAZ
             </button>
-            <button data-org-mode="compliance" class="org-trend-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
-              Kepatuhan Pelaporan LPZN (2022–2025)
+            <button data-org-mode="compliance" class="org-trend-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer">
+              Kepatuhan LPZN
             </button>
           </div>
         </div>
@@ -1492,8 +1501,8 @@
         document.querySelectorAll(".trend-mode-btn").forEach((b) => {
           const isAct = b === btn;
           b.className = isAct
-            ? "trend-mode-btn active px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer"
-            : "trend-mode-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer";
+            ? "trend-mode-btn active whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer"
+            : "trend-mode-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer";
         });
         renderTrendChart();
       });
@@ -1862,8 +1871,8 @@
         document.querySelectorAll(".zg-mode-btn").forEach((b) => {
           const isAct = b === btn;
           b.className = isAct
-            ? "zg-mode-btn active px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer"
-            : "zg-mode-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer";
+            ? "zg-mode-btn active whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer"
+            : "zg-mode-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer";
         });
         renderZakatGoldSection();
       });
@@ -1880,8 +1889,8 @@
         document.querySelectorAll(".zg-range-btn").forEach((b) => {
           const isAct = b === btn;
           b.className = isAct
-            ? "zg-range-btn active px-3 py-1.5 rounded-full text-[11px] font-semibold bg-amber-600 text-white cursor-pointer"
-            : "zg-range-btn px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer";
+            ? "zg-range-btn active whitespace-nowrap px-3 py-1.5 rounded-full text-[11px] font-semibold bg-amber-600 text-white cursor-pointer"
+            : "zg-range-btn whitespace-nowrap px-3 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer";
         });
         renderZakatGoldChart();
       });
@@ -2027,8 +2036,8 @@
         document.querySelectorAll(".org-trend-btn").forEach((b) => {
           const isAct = b === btn;
           b.className = isAct
-            ? "org-trend-btn active px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer"
-            : "org-trend-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer";
+            ? "org-trend-btn active whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-gradient-to-br from-[#064e3b] to-[#059669] text-white cursor-pointer"
+            : "org-trend-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-slate-600 hover:bg-white cursor-pointer";
         });
         renderOrgCountChart();
       });
