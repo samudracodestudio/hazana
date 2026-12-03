@@ -784,8 +784,7 @@
       Chart.defaults.locale = "id-ID";
       Chart.defaults.font.family = "'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif";
       Chart.defaults.color = "#64748b";
-      Chart.defaults.elements.bar.borderRadius = 16;
-      Chart.defaults.elements.bar.borderSkipped = false;
+      Chart.defaults.elements.bar.borderRadius = 10;
       Chart.defaults.scale.grid.color = "rgba(15, 23, 42, 0.055)";
       Chart.defaults.scale.border.display = false;
       Chart.defaults.plugins.tooltip.backgroundColor = "#0f172a";
@@ -1349,9 +1348,7 @@
                 Number((v / 1e9).toFixed(2))
               ),
               backgroundColor: ["#064e3b", "#059669", "#10b981", "#d97706", "#0284c7", "#64748b"],
-              borderRadius: 16,
-              borderSkipped: false,
-              maxBarThickness: 56,
+              borderRadius: 10,
             },
           ],
         },
@@ -1394,9 +1391,7 @@
                 asn.riqab,
               ].map((v) => Number((v / 1e9).toFixed(2))),
               backgroundColor: "#047857",
-              borderRadius: 999,
-              borderSkipped: false,
-              barThickness: 22,
+              borderRadius: 10,
             },
           ],
         },
@@ -1513,17 +1508,13 @@
             label: "Penghimpunan On-BS (Triliun Rp)",
             data: nat.map((r) => Number((r.on_balance_sheet / 1e12).toFixed(2))),
             backgroundColor: "#064e3b",
-            borderRadius: 14,
-            borderSkipped: false,
-            maxBarThickness: 42,
+            borderRadius: 6,
           },
           {
             label: "Penyaluran On-BS (Triliun Rp)",
             data: nat.map((r) => Number(((r.penyaluran_on_bs || 0) / 1e12).toFixed(2))),
             backgroundColor: "#10b981",
-            borderRadius: 14,
-            borderSkipped: false,
-            maxBarThickness: 42,
+            borderRadius: 6,
           },
         ];
       } else if (mode === "grand_total") {
@@ -1534,32 +1525,24 @@
             label: "On-Balance Sheet OPZ (Triliun Rp)",
             data: nat.map((r) => Number((r.on_balance_sheet / 1e12).toFixed(2))),
             backgroundColor: "#064e3b",
-            borderRadius: 12,
-            borderSkipped: false,
-            borderColor: "#ffffff",
-            borderWidth: 2.5,
-            maxBarThickness: 56,
+            borderRadius: 4,
           },
           {
             label: "Off-Balance Sheet / Fitrah & Kurban Masyarakat (Triliun Rp)",
             data: nat.map((r) => Number((r.off_balance_sheet / 1e12).toFixed(2))),
             backgroundColor: "#d97706",
-            borderRadius: 12,
-            borderSkipped: false,
-            borderColor: "#ffffff",
-            borderWidth: 2.5,
-            maxBarThickness: 56,
+            borderRadius: 4,
           },
         ];
       } else if (mode === "fund_types") {
         stacked = true;
         labels = nat.map((r) => String(r.tahun));
         datasets = [
-          { label: "Zakat Maal", data: nat.map((r) => Number((r.zakat_maal / 1e12).toFixed(2))), backgroundColor: "#064e3b", borderRadius: 10, borderSkipped: false, borderColor: "#ffffff", borderWidth: 2, maxBarThickness: 56 },
-          { label: "Zakat Fitrah", data: nat.map((r) => Number((r.zakat_fitrah / 1e12).toFixed(2))), backgroundColor: "#10b981", borderRadius: 10, borderSkipped: false, borderColor: "#ffffff", borderWidth: 2, maxBarThickness: 56 },
-          { label: "Infak/Sedekah", data: nat.map((r) => Number((r.infak_sedekah / 1e12).toFixed(2))), backgroundColor: "#d97706", borderRadius: 10, borderSkipped: false, borderColor: "#ffffff", borderWidth: 2, maxBarThickness: 56 },
-          { label: "Kurban (On-BS)", data: nat.map((r) => Number((r.kurban / 1e12).toFixed(2))), backgroundColor: "#0284c7", borderRadius: 10, borderSkipped: false, borderColor: "#ffffff", borderWidth: 2, maxBarThickness: 56 },
-          { label: "DSKL", data: nat.map((r) => Number((r.dskl / 1e12).toFixed(2))), backgroundColor: "#6366f1", borderRadius: 10, borderSkipped: false, borderColor: "#ffffff", borderWidth: 2, maxBarThickness: 56 },
+          { label: "Zakat Maal", data: nat.map((r) => Number((r.zakat_maal / 1e12).toFixed(2))), backgroundColor: "#064e3b" },
+          { label: "Zakat Fitrah", data: nat.map((r) => Number((r.zakat_fitrah / 1e12).toFixed(2))), backgroundColor: "#10b981" },
+          { label: "Infak/Sedekah", data: nat.map((r) => Number((r.infak_sedekah / 1e12).toFixed(2))), backgroundColor: "#d97706" },
+          { label: "Kurban (On-BS)", data: nat.map((r) => Number((r.kurban / 1e12).toFixed(2))), backgroundColor: "#0284c7" },
+          { label: "DSKL", data: nat.map((r) => Number((r.dskl / 1e12).toFixed(2))), backgroundColor: "#6366f1" },
         ];
       } else if (mode === "opz_split") {
         stacked = true;
@@ -1569,21 +1552,13 @@
             label: "LAZ (Nasional, Prov, Kab/Kota)",
             data: opz.map((r) => Number((r.laz_penghimpunan / 1e12).toFixed(2))),
             backgroundColor: "#059669",
-            borderRadius: 12,
-            borderSkipped: false,
-            borderColor: "#ffffff",
-            borderWidth: 2.5,
-            maxBarThickness: 56,
+            borderRadius: 4,
           },
           {
             label: "BAZNAS (Pusat, Prov, Kab/Kota)",
             data: opz.map((r) => Number((r.baznas_penghimpunan / 1e12).toFixed(2))),
             backgroundColor: "#d97706",
-            borderRadius: 12,
-            borderSkipped: false,
-            borderColor: "#ffffff",
-            borderWidth: 2.5,
-            maxBarThickness: 56,
+            borderRadius: 4,
           },
         ];
       }
@@ -1828,9 +1803,7 @@
               data: zakatScaled,
               backgroundColor: "#064e3b",
               hoverBackgroundColor: "#047857",
-              borderRadius: 16,
-              borderSkipped: false,
-              maxBarThickness: 52,
+              borderRadius: 10,
               yAxisID: "y",
               order: 2,
             },
@@ -2090,16 +2063,16 @@
       if (mode === "laz_scale") {
         labels = rows.map((r) => (r.tahun === 2026 ? "2026 (SIMZAT)" : String(r.tahun)));
         datasets = [
-          { label: "LAZ Nasional", data: rows.map((r) => r.laz_nasional), backgroundColor: "#064e3b", borderRadius: 12, borderSkipped: false, borderColor: "#ffffff", borderWidth: 2.5, maxBarThickness: 56 },
-          { label: "LAZ Provinsi", data: rows.map((r) => r.laz_provinsi), backgroundColor: "#10b981", borderRadius: 12, borderSkipped: false, borderColor: "#ffffff", borderWidth: 2.5, maxBarThickness: 56 },
-          { label: "LAZ Kab/Kota", data: rows.map((r) => r.laz_kab_kota), backgroundColor: "#d97706", borderRadius: 12, borderSkipped: false, borderColor: "#ffffff", borderWidth: 2.5, maxBarThickness: 56 },
+          { label: "LAZ Nasional", data: rows.map((r) => r.laz_nasional), backgroundColor: "#064e3b", borderRadius: 4 },
+          { label: "LAZ Provinsi", data: rows.map((r) => r.laz_provinsi), backgroundColor: "#10b981", borderRadius: 4 },
+          { label: "LAZ Kab/Kota", data: rows.map((r) => r.laz_kab_kota), backgroundColor: "#d97706", borderRadius: 4 },
         ];
       } else if (mode === "opz_total") {
         const fullRows = rows.filter((r) => r.total_baznas > 0);
         labels = fullRows.map((r) => String(r.tahun));
         datasets = [
-          { label: "LAZ (Nasional, Prov, Kab/Kota)", data: fullRows.map((r) => r.total_laz), backgroundColor: "#059669", borderRadius: 12, borderSkipped: false, borderColor: "#ffffff", borderWidth: 2.5, maxBarThickness: 56 },
-          { label: "BAZNAS (Pusat, Prov, Kab/Kota)", data: fullRows.map((r) => r.total_baznas), backgroundColor: "#d97706", borderRadius: 12, borderSkipped: false, borderColor: "#ffffff", borderWidth: 2.5, maxBarThickness: 56 },
+          { label: "LAZ (Nasional, Prov, Kab/Kota)", data: fullRows.map((r) => r.total_laz), backgroundColor: "#059669", borderRadius: 4 },
+          { label: "BAZNAS (Pusat, Prov, Kab/Kota)", data: fullRows.map((r) => r.total_baznas), backgroundColor: "#d97706", borderRadius: 4 },
         ];
       } else if (mode === "compliance") {
         const compRows = rows.filter((r) => r.kepatuhan_pelaporan_pct !== null && r.kepatuhan_pelaporan_pct !== undefined);
@@ -2110,9 +2083,7 @@
             label: "Jumlah OPZ Melapor (Lembaga)",
             data: compRows.map((r) => r.jumlah_pelapor),
             backgroundColor: "#064e3b",
-            borderRadius: 16,
-            borderSkipped: false,
-            maxBarThickness: 56,
+            borderRadius: 6,
             yAxisID: "y",
           },
           {
@@ -2500,17 +2471,13 @@
                   label: "Penghimpunan (Miliar Rp)",
                   data: metricsAsc.map((m) => Number(((m.total_penghimpunan || 0) / 1e9).toFixed(3))),
                   backgroundColor: "#064e3b",
-                  borderRadius: 8,
-                  borderSkipped: false,
-                  maxBarThickness: 24,
+                  borderRadius: 3,
                 },
                 {
                   label: "Penyaluran (Miliar Rp)",
                   data: metricsAsc.map((m) => Number(((m.total_penyaluran || 0) / 1e9).toFixed(3))),
                   backgroundColor: "#10b981",
-                  borderRadius: 8,
-                  borderSkipped: false,
-                  maxBarThickness: 24,
+                  borderRadius: 3,
                 },
               ],
             },
@@ -2553,71 +2520,36 @@
                   label: "Zakat Murni",
                   data: metricsAsc.map((m) => toB(zakatSum(m))),
                   backgroundColor: "#064e3b",
-                  borderRadius: 6,
-                  borderSkipped: false,
-                  borderColor: "#ffffff",
-                  borderWidth: 1.5,
-                  maxBarThickness: 28,
                 },
                 {
                   label: "Infak/Sedekah",
                   data: metricsAsc.map((m) => toB(m.infak_sedekah)),
                   backgroundColor: "#0284c7",
-                  borderRadius: 6,
-                  borderSkipped: false,
-                  borderColor: "#ffffff",
-                  borderWidth: 1.5,
-                  maxBarThickness: 28,
                 },
                 {
                   label: "Infak Terikat",
                   data: metricsAsc.map((m) => toB(m.infak_terikat)),
                   backgroundColor: "#38bdf8",
-                  borderRadius: 6,
-                  borderSkipped: false,
-                  borderColor: "#ffffff",
-                  borderWidth: 1.5,
-                  maxBarThickness: 28,
                 },
                 {
                   label: "Kurban / THK",
                   data: metricsAsc.map((m) => toB(m.kurban)),
                   backgroundColor: "#d97706",
-                  borderRadius: 6,
-                  borderSkipped: false,
-                  borderColor: "#ffffff",
-                  borderWidth: 1.5,
-                  maxBarThickness: 28,
                 },
                 {
                   label: "DSKL / Kemanusiaan",
                   data: metricsAsc.map((m) => toB(m.dskl)),
                   backgroundColor: "#f59e0b",
-                  borderRadius: 6,
-                  borderSkipped: false,
-                  borderColor: "#ffffff",
-                  borderWidth: 1.5,
-                  maxBarThickness: 28,
                 },
                 {
                   label: "Wakaf (PSAK 112)",
                   data: metricsAsc.map((m) => toB(m.wakaf)),
                   backgroundColor: "#7c3aed",
-                  borderRadius: 6,
-                  borderSkipped: false,
-                  borderColor: "#ffffff",
-                  borderWidth: 1.5,
-                  maxBarThickness: 28,
                 },
                 {
                   label: "Dana Gabungan Pra-PSAK",
                   data: metricsAsc.map((m) => unsplitPraPsak(m)),
                   backgroundColor: "#94a3b8",
-                  borderRadius: 6,
-                  borderSkipped: false,
-                  borderColor: "#ffffff",
-                  borderWidth: 1.5,
-                  maxBarThickness: 28,
                 },
               ],
             },
