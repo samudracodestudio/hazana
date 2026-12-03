@@ -163,6 +163,23 @@
         </div>
       </div>
 
+      <!-- Rubrik Analisis: Kata Data -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider">Rubrik Analisis</span>
+              <h2 class="text-base font-extrabold text-slate-900">Kata Data</h2>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Fakta kunci hasil olah data primer LPZN BAZNAS (2018–2025), SIMZAT Kemenag, Laporan Audit OPZ, dan Emas Antam</p>
+          </div>
+          <span class="text-[11px] font-medium text-slate-400">6 Temuan Utama Ekosistem Zakat</span>
+        </div>
+        <div id="kata-data-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="col-span-full py-6 text-center text-xs text-slate-400">Memuat temuan Kata Data...</div>
+        </div>
+      </div>
+
       <!-- Tren Penghimpunan Tahun ke Tahun (2018-2025) -->
       <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
@@ -944,7 +961,8 @@
       document.getElementById("doc-stat-scan").textContent = fmtNum((ds.by_format?.scanned_pdf || 0) + (ds.by_format?.image || 0));
       document.getElementById("doc-stat-pages").textContent = `${fmtNum(ds.total_pages)} hal · ${fmtBytes(ds.total_size_bytes)}`;
 
-      // Render Charts
+      // Render Kata Data & Charts
+      renderKataData(d);
       renderCharts(d);
       await Promise.all([loadTrends(), loadZakatGold()]);
 
@@ -997,6 +1015,101 @@
               }
             </td>
           </tr>`
+        )
+        .join("");
+    }
+
+    function renderKataData(d) {
+      const kd = d?.kata_data;
+      const grid = document.getElementById("kata-data-grid");
+      if (!grid || !kd) return;
+
+      const obs = kd.off_balance_sheet || {};
+      const se = kd.same_entity || {};
+      const zg = kd.zakat_gold_real || {};
+      const comp = kd.obs_composition || {};
+      const conc = kd.concentration || {};
+      const gr = kd.grassroots || {};
+
+      const cards = [
+        {
+          tag: "Off-Balance Sheet",
+          badgeCls: "bg-amber-100 text-amber-800",
+          borderCls: "border-amber-200 bg-amber-50/40",
+          numCls: "text-amber-900",
+          headline: fmtPct(obs.off_bs_pct_2025, 2, false),
+          title: "Porsi Off-Balance Sheet di LPZN 2025",
+          body: `Dana di luar neraca mencapai <strong>${fmtIDR(obs.off_bs_2025, true)}</strong> dari Grand Total <strong>${fmtIDR(obs.grand_2025, true)}</strong>, dan menyumbang <strong>${fmtPct(obs.off_bs_growth_share_24_25_pct, 1, false)}</strong> kenaikan 2024→2025, sementara On-BS OPZ hanya tumbuh <strong>${fmtPct(obs.on_bs_yoy_25_pct, 2, true)}</strong>.`,
+          source: "LPZN Akhir Tahun 2025 (Tabel 2.2)",
+        },
+        {
+          tag: "Pertumbuhan Organik",
+          badgeCls: "bg-rose-100 text-rose-800",
+          borderCls: "border-rose-200 bg-rose-50/35",
+          numCls: "text-rose-800",
+          headline: fmtPct(se.same_entity_yoy_pct, 2, true),
+          title: `Same-Entity Growth pada ${fmtNum(se.same_entity_n)} OPZ Sama`,
+          body: `Pada ${fmtNum(se.same_entity_n)} OPZ yang melapor di 2024 &amp; 2025, penghimpunan turun (<strong>${fmtNum(se.same_entity_grew)}</strong> naik vs <strong>${fmtNum(se.same_entity_shrank)}</strong> turun) dan rata-rata per pelapor turun <strong>${fmtIDR(se.avg_on_bs_per_pelapor_2024, true)} → ${fmtIDR(se.avg_on_bs_per_pelapor_2025, true)}</strong>. Agregat terbantu ${fmtNum(se.new_reporters_n)} pelapor baru (<strong>+${fmtIDR(se.new_reporters_sum, true)}</strong>).`,
+          source: "Olah Per-OPZ LPZN 2024–2025",
+        },
+        {
+          tag: "Nilai Riil Emas",
+          badgeCls: "bg-amber-100 text-amber-900",
+          borderCls: "border-amber-200 bg-amber-50/35",
+          numCls: "text-amber-800",
+          headline: fmtPct(zg.zakat_real_gold_yoy_25_pct, 1, true),
+          title: "Daya Beli Riil Zakat Murni Setara Emas 2025",
+          body: `Zakat Murni (Maal + Fitrah) 2025 sebesar <strong>${fmtIDR(zg.zakat_2025, true)}</strong> hanya naik nominal <strong>${fmtPct(zg.zakat_nominal_yoy_25_pct, 2, true)}</strong>, namun harga emas Antam rata-rata melonjak <strong>${fmtPct(zg.gold_avg_yoy_25_pct, 1, true)}</strong>. Setara emasnya <strong>${fmtDec(zg.zakat_ton_2025, 2, 2)} ton</strong> — nyaris sama dengan 2018 (<strong>${fmtDec(zg.zakat_ton_2018, 2, 2)} ton</strong>).`,
+          source: "LPZN 2019–2025 & Logam Mulia Antam",
+        },
+        {
+          tag: "Isi Off-Balance Sheet",
+          badgeCls: "bg-slate-200 text-slate-800",
+          borderCls: "border-slate-200 bg-slate-50/70",
+          numCls: "text-slate-900",
+          headline: esc(comp.kurban_pct_range || "58,2%–82,6%"),
+          title: "Dominasi Kurban di Dalam Off-Balance Sheet",
+          body: `Di rincian LPZN 2022–2024, mayoritas Off-BS adalah <strong>Kurban masyarakat</strong> (${fmtDec(comp.kurban_2022_pct, 1, 1)}% di 2022 · ${fmtDec(comp.kurban_2023_pct, 1, 1)}% di 2023 · ${fmtDec(comp.kurban_2024_pct, 1, 1)}% di 2024), sedangkan <strong>Zakat Maal</strong> hanya <strong>${esc(comp.zakat_maal_pct_range)}</strong> (${esc(comp.zakat_maal_rp_range)}). ${esc(comp.lpzn_2025_note)}.`,
+          source: "Lampiran LPZN 2022–2023 & LPZN 2024",
+        },
+        {
+          tag: "Konsentrasi Ekosistem",
+          badgeCls: "bg-emerald-100 text-emerald-800",
+          borderCls: "border-emerald-200 bg-emerald-50/45",
+          numCls: "text-[#064e3b]",
+          headline: fmtPct(conc.laz_share_pct, 1, false),
+          title: `Porsi Penghimpunan On-BS oleh ${fmtNum(conc.laz_reporters)} LAZ`,
+          body: `Meski hanya <strong>${fmtPct(conc.laz_reporter_share_pct, 1, false)}</strong> dari ${fmtNum(conc.total_reporters)} pelapor LPZN 2025, LAZ menghimpun <strong>${fmtIDR(conc.laz_himp, true)}</strong> (vs BAZNAS ${fmtPct(conc.baznas_share_pct, 1, false)}). Top <strong>10 OPZ</strong> menguasai <strong>${fmtPct(conc.top10_opz_share_pct, 1, false)}</strong> dana dan Top 3 provinsi <strong>${fmtPct(conc.top3_prov_share_pct, 1, false)}</strong>.`,
+          source: "Master Data LPZN 2025 (754 OPZ)",
+        },
+        {
+          tag: "Akar Rumput FOZ",
+          badgeCls: "bg-sky-100 text-sky-800",
+          borderCls: "border-sky-200 bg-sky-50/45",
+          numCls: "text-sky-900",
+          headline: fmtPct(gr.foz_kabkota_pct, 1, false),
+          title: `${fmtNum(gr.foz_kabkota)} dari ${fmtNum(gr.foz_total)} Anggota FOZ Berskala Kab/Kota`,
+          body: `Jejaring FOZ bertumpu pada basis daerah (<strong>${fmtNum(gr.foz_kabkota)}</strong> Kab/Kota, <strong>${fmtNum(gr.foz_provinsi)}</strong> Provinsi, <strong>${fmtNum(gr.foz_nasional)}</strong> Nasional), berdampingan dengan <strong>${fmtNum(gr.simzat_total)}</strong> LAZ berizin SIMZAT dan <strong>${fmtNum(gr.total_branches)}</strong> kantor perwakilan.`,
+          source: "Database FOZ & SIMZAT Kemenag 2026",
+        },
+      ];
+
+      grid.innerHTML = cards
+        .map(
+          (c) => `
+          <div class="rounded-xl border ${c.borderCls} p-4 flex flex-col justify-between gap-2.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${c.badgeCls}">${esc(c.tag)}</span>
+              </div>
+              <div class="text-2xl font-extrabold tracking-tight ${c.numCls}">${c.headline}</div>
+              <div class="text-xs font-bold text-slate-900 leading-snug">${c.title}</div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">${c.body}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-200/70 text-[10px] text-slate-500 font-medium">
+              Sumber: ${esc(c.source)}
+            </div>
+          </div>`
         )
         .join("");
     }
