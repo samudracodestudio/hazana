@@ -4382,7 +4382,7 @@
               {
                 label: isMuz ? "Muzaki 2025" : "Mustahik 2025",
                 data: top15.map((r) => r[c25Key] || 0),
-                backgroundColor: isMuz ? "#064e3b" : "#d97706",
+                backgroundColor: isMuz ? "#064e3b" : "#dc2626",
                 borderRadius: 8,
               },
               {
@@ -4474,7 +4474,7 @@
               {
                 label: "2025",
                 data: rows.map((r) => Number(((r[c25Key] || 0) / 1e6).toFixed(2))),
-                backgroundColor: isMuz ? "#059669" : "#d97706",
+                backgroundColor: isMuz ? "#059669" : "#dc2626",
                 borderRadius: 6,
               },
             ],
@@ -4675,7 +4675,7 @@
         { label: "Ibnu Sabil", val: asn.ibnu_sabil },
         { label: "Muallaf", val: asn.muallaf },
         { label: "Riqab", val: asn.riqab },
-      ], "bg-amber-600");
+      ], "bg-red-600");
     }
 
     function renderLembagaSummaryCharts() {
