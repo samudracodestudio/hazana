@@ -525,7 +525,7 @@
         <div class="hz-card p-6">
           <h2 class="text-base font-bold tracking-tight text-slate-900 mb-1">Komposisi Penghimpunan 2025</h2>
           <p class="text-[13px] text-slate-500 leading-relaxed mb-4">Zakat Maal, Fitrah, Infak/Sedekah, Kurban &amp; DSKL</p>
-          <div class="h-56">
+          <div class="h-64">
             <canvas id="chart-fund-types"></canvas>
           </div>
         </div>
@@ -2432,76 +2432,114 @@
         },
       });
 
+      const fmtShare = (val, total) => {
+        if (!total || total <= 0) return "0%";
+        const pct = (val / total) * 100;
+        return pct > 0 && pct < 0.1 ? `${fmtDec(pct, 2, 2)}%` : `${fmtDec(pct, 1, 1)}%`;
+      };
+
+      const doughnutPctPlugin = {
+        id: "doughnutPctLabels",
+        afterDatasetsDraw(chart) {
+          const { ctx, data } = chart;
+          const ds = data.datasets?.[0];
+          const meta = chart.getDatasetMeta(0);
+          if (!ds || !meta?.data?.length) return;
+          const total = ds.data.reduce((a, b) => a + (Number(b) || 0), 0);
+          if (total <= 0) return;
+          ctx.save();
+          ctx.font = "700 11px Inter, system-ui, sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          meta.data.forEach((arc, i) => {
+            if (!chart.getDataVisibility(i)) return;
+            const v = Number(ds.data[i]) || 0;
+            const pct = (v / total) * 100;
+            if (pct < 6) return;
+            const pos = arc.tooltipPosition();
+            ctx.fillText(`${fmtDec(pct, 1, 1)}%`, pos.x, pos.y);
+          });
+          ctx.restore();
+        },
+      };
+
+      const asnafRawLabels = ["Fakir-Miskin", "Fisabilillah", "Amil", "Gharimin", "Ibnu Sabil", "Muallaf", "Riqab"];
+      const asnafVals = [
+        asn.fakir_miskin,
+        asn.fisabilillah,
+        asn.amil,
+        asn.gharimin,
+        asn.ibnu_sabil,
+        asn.muallaf,
+        asn.riqab,
+      ].map((v) => Number(((v || 0) / 1e9).toFixed(2)));
+      const asnafTotal = asnafVals.reduce((a, b) => a + b, 0);
+
       if (state.charts.asnaf) state.charts.asnaf.destroy();
       state.charts.asnaf = new Chart(document.getElementById("chart-asnaf"), {
-        type: "bar",
+        type: "doughnut",
         data: {
-          labels: ["Fakir-Miskin", "Fisabilillah", "Amil", "Gharimin", "Ibnu Sabil", "Muallaf", "Riqab"],
+          labels: asnafRawLabels.map((lbl, i) => `${lbl} (${fmtShare(asnafVals[i], asnafTotal)})`),
           datasets: [
             {
-              label: "Penyaluran (Miliar Rp)",
-              data: [
-                asn.fakir_miskin,
-                asn.fisabilillah,
-                asn.amil,
-                asn.gharimin,
-                asn.ibnu_sabil,
-                asn.muallaf,
-                asn.riqab,
-              ].map((v) => Number((v / 1e9).toFixed(2))),
-              backgroundColor: "#047857",
-              borderRadius: 10,
+              data: asnafVals,
+              backgroundColor: ["#064e3b", "#059669", "#d97706", "#0284c7", "#6366f1", "#ec4899", "#94a3b8"],
+              borderWidth: 2,
+              borderColor: "#ffffff",
             },
           ],
         },
         options: {
-          indexAxis: "y",
           responsive: true,
           maintainAspectRatio: false,
+          cutout: "58%",
           plugins: {
-            legend: { display: false },
+            legend: { position: "right", labels: { boxWidth: 10, padding: 10, font: { size: 11 } } },
             tooltip: {
               callbacks: {
-                label: (ctx) => `${ctx.dataset.label}: Rp ${fmtDec(ctx.parsed.x, 2, 2)} M`,
+                label: (ctx) => `${asnafRawLabels[ctx.dataIndex]}: Rp ${fmtDec(ctx.parsed, 2, 2)} M (${fmtShare(ctx.parsed, asnafTotal)})`,
               },
             },
           },
-          scales: {
-            x: {
-              beginAtZero: true,
-              ticks: { callback: (v) => "Rp " + fmtDec(v, 2) + " M" },
-            },
-            y: { grid: { display: false } },
-          },
         },
+        plugins: [doughnutPctPlugin],
       });
+
+      const fundRawLabels = ["Zakat Maal", "Zakat Fitrah", "Infak/Sedekah", "Kurban", "DSKL"];
+      const fundVals = [f25.zakat_maal, f25.zakat_fitrah, f25.infak_sedekah, f25.kurban, f25.dskl].map((v) =>
+        Number(((v || 0) / 1e9).toFixed(2))
+      );
+      const fundTotal = fundVals.reduce((a, b) => a + b, 0);
 
       if (state.charts.fundTypes) state.charts.fundTypes.destroy();
       state.charts.fundTypes = new Chart(document.getElementById("chart-fund-types"), {
         type: "doughnut",
         data: {
-          labels: ["Zakat Maal", "Zakat Fitrah", "Infak/Sedekah", "Kurban", "DSKL"],
+          labels: fundRawLabels.map((lbl, i) => `${lbl} (${fmtShare(fundVals[i], fundTotal)})`),
           datasets: [
             {
-              data: [f25.zakat_maal, f25.zakat_fitrah, f25.infak_sedekah, f25.kurban, f25.dskl].map((v) =>
-                Number((v / 1e9).toFixed(2))
-              ),
+              data: fundVals,
               backgroundColor: ["#064e3b", "#10b981", "#d97706", "#0284c7", "#6366f1"],
+              borderWidth: 2,
+              borderColor: "#ffffff",
             },
           ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          cutout: "58%",
           plugins: {
-            legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 11 } } },
+            legend: { position: "bottom", labels: { boxWidth: 10, padding: 8, font: { size: 11 } } },
             tooltip: {
               callbacks: {
-                label: (ctx) => `${ctx.label}: Rp ${fmtDec(ctx.parsed, 2, 2)} M`,
+                label: (ctx) => `${fundRawLabels[ctx.dataIndex]}: Rp ${fmtDec(ctx.parsed, 2, 2)} M (${fmtShare(ctx.parsed, fundTotal)})`,
               },
             },
           },
         },
+        plugins: [doughnutPctPlugin],
       });
     }
 
